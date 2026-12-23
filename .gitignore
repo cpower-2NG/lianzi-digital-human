@@ -1,0 +1,15 @@
+# secrets and local config
+config.json
+.env
+
+# generated output / caches (keep the empty directory marker)
+数字人管线/out/*
+!数字人管线/out/.gitkeep
+__pycache__/
+*.pyc
+*.pyo
+*.log
+.DS_Store
+Thumbs.db
+.venv/
+node_modules/

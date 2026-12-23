@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "character": "renko",
+  "assetVersion": "v2-deform-lab-01",
+  "production": false,
+  "binding": {
+    "state": "prototype-bound",
+    "reason": "A project-owned mesh drives the v2 study. Eyes and mouth are independent procedural states. This is an audit prototype, not a Cubism-exported production rig."
+  },
+  "controls": {
+    "eyeOpenL": { "range": [0, 1], "default": 1 },
+    "eyeOpenR": { "range": [0, 1], "default": 1 },
+    "eyeSmile": { "range": [0, 1], "default": 0 },
+    "gazeX": { "range": [-1, 1], "default": 0 },
+    "gazeY": { "range": [-1, 1], "default": 0 },
+    "browY": { "range": [-1, 1], "default": 0 },
+    "mouthOpen": { "range": [0, 1], "default": 0 },
+    "mouthSpread": { "range": [-0.5, 1], "default": 0 },
+    "mouthRound": { "range": [-0.5, 1], "default": 0 },
+    "mouthSmile": { "range": [0, 1], "default": 0 },
+    "headTilt": { "range": [-2.5, 2.5], "default": 0 },
+    "headY": { "range": [-0.3, 0.3], "default": 0 },
+    "bodySway": { "range": [-1, 1], "default": 0 },
+    "breath": { "range": [0, 1], "default": 0 },
+    "hairSway": { "range": [-1, 1], "default": 0 }
+  },
+  "actions": {
+    "idle": { "duration": null, "loop": true },
+    "listening": { "duration": null, "loop": true },
+    "thinking": { "duration": null, "loop": true },
+    "nod": { "duration": 620, "loop": false },
+    "smallShake": { "duration": 700, "loop": false },
+    "notice": { "duration": 520, "loop": false }
+  },
+  "notInFirstRelease": ["independent arm gestures", "large head turn", "back view"]
+}

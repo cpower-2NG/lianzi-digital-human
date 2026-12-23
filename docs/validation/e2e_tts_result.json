@@ -1,0 +1,98 @@
+{
+  "checked_at": "2026-12-23 23:45:29",
+  "base": "http://127.0.0.1:8791",
+  "health": {
+    "ok": true,
+    "default_lang": "zh",
+    "tts_chain": [
+      "irodori",
+      "irodori-kana",
+      "aivis",
+      "gsv",
+      "edge",
+      "silent"
+    ],
+    "zh_channels": [
+      "edge",
+      "kana"
+    ]
+  },
+  "zh": {
+    "ok": true,
+    "lang": "zh",
+    "reply": "月的另一侧永远背对地球。某种意义上，也是一个完美的结界。",
+    "emotion": "relaxed",
+    "tts_channel": "kana",
+    "tts_style": "plain",
+    "providers": {
+      "brain": "rule",
+      "tts": "irodori-kana",
+      "lipsync": "text-estimator"
+    },
+    "timing": {
+      "brain_ms": 0,
+      "tts_ms": 0,
+      "total_ms": 0
+    },
+    "total_ms": 7159,
+    "audio": {
+      "format": "wav",
+      "url": "/api/audio/234441_1624_zh.wav",
+      "name": "234441_1624_zh.wav"
+    },
+    "viseme_count": 44,
+    "cached": true
+  },
+  "ja": {
+    "ok": true,
+    "lang": "ja",
+    "reply": "月の裏側はいつも地球に背を向けている。ある意味で、完璧な結界だね。",
+    "emotion": "relaxed",
+    "tts_channel": "j1",
+    "tts_style": "plain",
+    "providers": {
+      "brain": "rule",
+      "tts": "irodori",
+      "lipsync": "text-estimator"
+    },
+    "timing": {
+      "brain_ms": 0,
+      "tts_ms": 1334,
+      "total_ms": 1334
+    },
+    "total_ms": 5999,
+    "audio": {
+      "format": "wav",
+      "url": "/api/audio/234529_480e_ja.wav",
+      "name": "234529_480e_ja.wav"
+    },
+    "viseme_count": 30,
+    "cached": false
+  },
+  "ja_emotion_probe": {
+    "ok": true,
+    "lang": "ja",
+    "reply": "えへへ、褒められた。作ってくれた人に伝えておくよ。",
+    "emotion": "happy",
+    "tts_channel": "j1",
+    "tts_style": "plain",
+    "providers": {
+      "brain": "rule",
+      "tts": "irodori",
+      "lipsync": "text-estimator"
+    },
+    "timing": {
+      "brain_ms": 4,
+      "tts_ms": 796,
+      "total_ms": 800
+    },
+    "total_ms": 4279,
+    "audio": {
+      "format": "wav",
+      "url": "/api/audio/234530_d016_ja.wav",
+      "name": "234530_d016_ja.wav"
+    },
+    "viseme_count": 21,
+    "cached": false
+  }
+}

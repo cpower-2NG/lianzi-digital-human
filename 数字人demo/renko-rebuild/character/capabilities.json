@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "character": "renko",
+  "assetVersion": "rebuild-study-01",
+  "production": false,
+  "binding": {
+    "state": "not-bound",
+    "reason": "The colour study is reviewable, but hat/cape/tie placement, closed eye/mouth states and motion envelope approval are still pending."
+  },
+  "controls": {
+    "eyeOpenL": { "range": [0, 1], "default": 1, "unit": "ratio" },
+    "eyeOpenR": { "range": [0, 1], "default": 1, "unit": "ratio" },
+    "eyeSmile": { "range": [0, 1], "default": 0, "unit": "ratio" },
+    "gazeX": { "range": [-1, 1], "default": 0, "unit": "ratio" },
+    "gazeY": { "range": [-1, 1], "default": 0, "unit": "ratio" },
+    "browY": { "range": [-1, 1], "default": 0, "unit": "ratio" },
+    "mouthOpen": { "range": [0, 1], "default": 0, "unit": "ratio" },
+    "mouthSpread": { "range": [-0.5, 1], "default": 0, "unit": "ratio" },
+    "mouthRound": { "range": [-0.5, 1], "default": 0, "unit": "ratio" },
+    "mouthSmile": { "range": [0, 1], "default": 0, "unit": "ratio" },
+    "headTilt": { "range": [-2.5, 2.5], "default": 0, "unit": "degree" },
+    "headY": { "range": [-0.3, 0.3], "default": 0, "unit": "normalized" },
+    "bodySway": { "range": [-1, 1], "default": 0, "unit": "ratio" },
+    "breath": { "range": [0, 1], "default": 0, "unit": "ratio" }
+  },
+  "actions": {
+    "idle": { "duration": null, "loop": true },
+    "listening": { "duration": null, "loop": true },
+    "thinking": { "duration": null, "loop": true },
+    "nod": { "duration": 620, "loop": false },
+    "smallShake": { "duration": 700, "loop": false },
+    "notice": { "duration": 520, "loop": false }
+  },
+  "emotions": ["neutral", "happy", "sad", "angry", "relaxed", "surprised"],
+  "notInFirstRelease": [
+    "independent arm gestures",
+    "large head turn",
+    "back view",
+    "runtime-generated raster edits"
+  ]
+}

@@ -1,0 +1,257 @@
+{
+  "sourcePsdSha256": "fae9b2140321f586856c8791bc220e98713d7ef3ef641fc64d6ebfa6e83cd971",
+  "sourceSize": [
+    1280,
+    1280
+  ],
+  "view": {
+    "x": 390,
+    "y": 0,
+    "width": 500,
+    "height": 790
+  },
+  "layers": [
+    {
+      "order": 0,
+      "name": "legwear",
+      "file": "00-legwear.png",
+      "bbox": [
+        541,
+        663,
+        774,
+        1253
+      ]
+    },
+    {
+      "order": 1,
+      "name": "back hair",
+      "file": "01-back_hair.png",
+      "bbox": [
+        524,
+        24,
+        732,
+        242
+      ]
+    },
+    {
+      "order": 2,
+      "name": "handwear-l",
+      "file": "02-handwear-l.png",
+      "bbox": [
+        688,
+        251,
+        843,
+        670
+      ]
+    },
+    {
+      "order": 3,
+      "name": "handwear-r",
+      "file": "03-handwear-r.png",
+      "bbox": [
+        432,
+        252,
+        587,
+        669
+      ]
+    },
+    {
+      "order": 4,
+      "name": "neck",
+      "file": "04-neck.png",
+      "bbox": [
+        599,
+        172,
+        678,
+        252
+      ]
+    },
+    {
+      "order": 5,
+      "name": "bottomwear",
+      "file": "05-bottomwear.png",
+      "bbox": [
+        426,
+        443,
+        858,
+        825
+      ]
+    },
+    {
+      "order": 6,
+      "name": "topwear",
+      "file": "06-topwear.png",
+      "bbox": [
+        479,
+        208,
+        793,
+        455
+      ]
+    },
+    {
+      "order": 7,
+      "name": "face",
+      "file": "07-face.png",
+      "bbox": [
+        565,
+        58,
+        684,
+        208
+      ]
+    },
+    {
+      "order": 8,
+      "name": "nose",
+      "file": "08-nose.png",
+      "bbox": [
+        630,
+        159,
+        634,
+        165
+      ]
+    },
+    {
+      "order": 9,
+      "name": "mouth_open",
+      "file": "09-mouth_open.png",
+      "bbox": [
+        622,
+        177,
+        648,
+        192
+      ]
+    },
+    {
+      "order": 10,
+      "name": "mouth",
+      "file": "10-mouth.png",
+      "bbox": [
+        623,
+        178,
+        646,
+        183
+      ]
+    },
+    {
+      "order": 11,
+      "name": "headwear",
+      "file": "11-headwear.png",
+      "bbox": [
+        661,
+        206,
+        705,
+        233
+      ]
+    },
+    {
+      "order": 12,
+      "name": "eyebrow-r",
+      "file": "12-eyebrow-r.png",
+      "bbox": [
+        574,
+        119,
+        612,
+        130
+      ]
+    },
+    {
+      "order": 13,
+      "name": "eyebrow-l",
+      "file": "13-eyebrow-l.png",
+      "bbox": [
+        638,
+        110,
+        677,
+        119
+      ]
+    },
+    {
+      "order": 14,
+      "name": "eyewhite-r",
+      "file": "14-eyewhite-r.png",
+      "bbox": [
+        581,
+        138,
+        612,
+        160
+      ]
+    },
+    {
+      "order": 15,
+      "name": "eyewhite-l",
+      "file": "15-eyewhite-l.png",
+      "bbox": [
+        646,
+        128,
+        677,
+        151
+      ]
+    },
+    {
+      "order": 16,
+      "name": "eyelash-l",
+      "file": "16-eyelash-l.png",
+      "bbox": [
+        643,
+        125,
+        682,
+        145
+      ]
+    },
+    {
+      "order": 17,
+      "name": "irides-r",
+      "file": "17-irides-r.png",
+      "bbox": [
+        590,
+        138,
+        610,
+        159
+      ]
+    },
+    {
+      "order": 18,
+      "name": "irides-l",
+      "file": "18-irides-l.png",
+      "bbox": [
+        648,
+        128,
+        668,
+        151
+      ]
+    },
+    {
+      "order": 19,
+      "name": "eyelash-r",
+      "file": "19-eyelash-r.png",
+      "bbox": [
+        576,
+        134,
+        614,
+        157
+      ]
+    },
+    {
+      "order": 20,
+      "name": "front hair",
+      "file": "20-front_hair.png",
+      "bbox": [
+        553,
+        44,
+        714,
+        294
+      ]
+    },
+    {
+      "order": 21,
+      "name": "hat",
+      "file": "21-hat.png",
+      "bbox": [
+        483,
+        14,
+        761,
+        147
+      ]
+    }
+  ]
+}

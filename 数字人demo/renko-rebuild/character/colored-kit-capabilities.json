@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "character": "renko",
+  "assetVersion": "colored-kit-small-motion-01",
+  "production": false,
+  "binding": {
+    "state": "small-motion-acceptance",
+    "reason": "Four complete painted pieces are registered and driven. Large head turns and independent arm gestures are intentionally disabled until this phase is accepted."
+  },
+  "controls": {
+    "eyeOpenL": { "range": [0, 1], "default": 1 },
+    "eyeOpenR": { "range": [0, 1], "default": 1 },
+    "eyeSmile": { "range": [0, 1], "default": 0 },
+    "gazeX": { "range": [-1, 1], "default": 0 },
+    "gazeY": { "range": [-1, 1], "default": 0 },
+    "browY": { "range": [-1, 1], "default": 0 },
+    "mouthOpen": { "range": [0, 1], "default": 0 },
+    "mouthSpread": { "range": [-0.5, 1], "default": 0 },
+    "mouthRound": { "range": [-0.5, 1], "default": 0 },
+    "mouthSmile": { "range": [0, 1], "default": 0 },
+    "headTilt": { "range": [-2.5, 2.5], "default": 0 },
+    "headY": { "range": [-0.3, 0.3], "default": 0 },
+    "bodySway": { "range": [-1, 1], "default": 0 },
+    "breath": { "range": [0, 1], "default": 0 },
+    "hairSway": { "range": [-1, 1], "default": 0 }
+  },
+  "actions": {
+    "idle": { "duration": null, "loop": true },
+    "listening": { "duration": null, "loop": true },
+    "thinking": { "duration": null, "loop": true },
+    "nod": { "duration": 620, "loop": false },
+    "smallShake": { "duration": 700, "loop": false },
+    "notice": { "duration": 520, "loop": false }
+  },
+  "notInFirstRelease": ["large head turn", "lifting the hat", "independent arm gestures", "back view"]
+}

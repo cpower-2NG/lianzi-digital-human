@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>多模态数字人工程实践 · 莲子数字人观测台</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="styles.css">
+    <script type="importmap">
+      { "imports": { "three": "./vendor/three/three.module.js" } }
+    </script>
+  </head>
+  <body>
+    <div id="offlineBanner" class="banner" hidden>
+      <b>离线兜底模式</b>：未连接本地服务（<code>数字人管线/server.py</code>），当前使用浏览器内置规则大脑 + 浏览器语音 + 估算口型。
+      启动 <code>数字人管线/server.py</code> 可获得完整链路（规则表 / 可选 LLM → J1 plain，中文假名转写 → 共享表演通道）。
+    </div>
+
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="kicker">MULTIMODAL DIGITAL HUMAN · ENGINEERING PRACTICE</span>
+          <h1>多模态数字人工程实践 <small>莲子数字人 · 观测台</small></h1>
+        </div>
+        <div class="status-chips">
+          <span class="pill" id="connPill">连接中…</span>
+          <span class="pill" id="brainPill">大脑 —</span>
+          <span class="pill" id="ttsPill">TTS —</span>
+          <span class="pill subtle">形象借用致歉 · 绝非本人</span>
+        </div>
+      </header>
+
+      <main class="grid">
+        <section class="stage-col">
+          <div class="stage-toolbar">
+            <div class="tabs" role="tablist" aria-label="模型切换">
+              <button class="tab active" data-view="3d" role="tab">3D 模型 · Renko_3D_v2</button>
+              <button class="tab" data-view="2d" role="tab">Live2D · 彩色原画 22 层</button>
+            </div>
+            <button id="resetView" class="ghost small" title="重置 3D 相机视角（也可双击舞台）">重置视角</button>
+          </div>
+
+          <div class="stage" id="stage">
+            <div class="backdrop" aria-hidden="true">
+              <div class="stars"></div>
+              <div class="moon"></div>
+              <div class="ring"></div>
+            </div>
+
+            <div class="view view-3d active" id="view3d">
+              <div id="stage3d" class="canvas-host"></div>
+              <div class="load-veil" id="loadVeil">
+                <span id="loadText">加载 3D 模型…</span>
+                <div class="load-bar"><i id="loadBar"></i></div>
+                <small>Renko_3D_v2_r102.glb · 137 骨（含 20 根发丝弹簧骨）/ 真实眼部形态键</small>
+              </div>
+            </div>
+            <div class="view view-2d" id="view2d">
+              <canvas id="actor2d" width="500" height="790" aria-label="莲子 Live2D 彩色原画 22 层模型"></canvas>
+            </div>
+
+            <div class="stage-hud">
+              <div class="hud-tl">
+                <span class="dot" id="stateDot"></span>
+                <b id="stateLabel">待机</b>
+                <span id="gestureLabel"></span>
+              </div>
+              <div class="hud-tr"><span class="emo-chip" id="emotionLabel">平静</span></div>
+            </div>
+
+            <div class="subtitle" id="subtitle" hidden>
+              <span class="sub-tag" id="subEmotion"></span>
+              <span id="subText"></span>
+            </div>
+
+            <div class="nameplate">
+              <b>莲子的数字人</b>
+              <span>形象借用致歉 · 绝非本人</span>
+            </div>
+          </div>
+
+          <p class="model-note" id="modelNote">3D 模型 · Renko_3D_v2_r102.glb（137 骨，含 20 根发丝弹簧子骨；全部眼件与 Face 已按头骨/双眼骨真实蒙皮；30 个 Face 形态键随 GLB 导出，Blink/EyeHalf 在 Web 实时计算；r102 重做闭眼时的睫毛刃面，闭眼暗带中段减少约 70%）。移动指针她会转头注视；拖拽可环绕观察，滚轮缩放，双击重置。</p>
+        </section>
+
+        <aside class="panel-col">
+          <section class="card chat-card">
+            <div class="card-head">
+              <h2>对话</h2>
+              <div class="chat-tools">
+                <select id="langSel" title="回复语言">
+                  <option value="auto">自动</option>
+                  <option value="zh">中文</option>
+                  <option value="ja">日本語</option>
+                </select>
+                <button id="resetBtn" class="ghost small" title="清空对话与情绪轨迹">重置</button>
+              </div>
+            </div>
+            <div id="chatLog" class="chat-log" aria-live="polite"></div>
+            <form id="chatForm" class="chat-form" autocomplete="off">
+              <input id="chatInput" type="text" placeholder="说点什么……（如：月亮是什么样子？）" maxlength="200" />
+              <button type="submit" id="sendBtn" class="primary">发送</button>
+            </form>
+            <div class="quick" id="quickPrompts">
+              <button data-text="こんにちは">こんにちは（J1）</button>
+              <button data-text="月の裏側について教えて。">月の裏側について教えて（J1）</button>
+              <button data-text="コーヒー飲む？">コーヒー飲む？（J1）</button>
+              <button data-text="你好">你好</button>
+              <button data-text="月亮是什么样子？">月亮是什么样子？</button>
+              <button data-text="讲个冷笑话">讲个冷笑话</button>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-head">
+              <h2>观测面板</h2>
+              <span class="hint">可解释 AI · 全链路可见</span>
+            </div>
+            <dl class="obs">
+              <div><dt>状态机</dt><dd id="obsState">待机</dd></div>
+              <div><dt>大脑来源</dt><dd id="obsBrain">—</dd></div>
+              <div><dt>情绪标签</dt><dd id="obsEmotion">neutral</dd></div>
+              <div><dt>语音 TTS</dt><dd id="obsTts">—</dd></div>
+              <div><dt>口型</dt><dd id="obsLipsync">—</dd></div>
+              <div><dt>延迟</dt><dd id="obsTiming">—</dd></div>
+              <div><dt>当前模型</dt><dd id="obsView">3D · Renko_3D_v2_r102.glb</dd></div>
+            </dl>
+            <div class="trail">
+              <span class="trail-label">情绪轨迹</span>
+              <div id="emotionTrail" class="trail-items"><em>—</em></div>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-head">
+              <h2>表演控制</h2>
+              <span class="hint">同一套语义通道同时驱动 3D 与 Live2D</span>
+            </div>
+            <div class="subhead">情绪底态</div>
+            <div class="chips emotions" id="emotionChips">
+              <button data-emotion="neutral" class="active">平静</button>
+              <button data-emotion="relaxed">放松</button>
+              <button data-emotion="happy">开心</button>
+              <button data-emotion="sad">难过</button>
+              <button data-emotion="angry">生气</button>
+              <button data-emotion="surprised">惊讶</button>
+            </div>
+            <div class="subhead">动作</div>
+            <div class="chips actions" id="gestureChips">
+              <button data-gesture="nod">点头</button>
+              <button data-gesture="shake">摇头</button>
+              <button data-gesture="tiltLeft">歪头·左</button>
+              <button data-gesture="tiltRight">歪头·右</button>
+              <button data-gesture="lookAround">张望</button>
+              <button data-gesture="surprise">惊喜</button>
+              <button data-gesture="wave">挥手</button>
+              <button data-gesture="breatheDeep">深呼吸</button>
+              <button data-gesture="bow">鞠躬</button>
+              <button data-gesture="cheer">欢呼</button>
+              <button data-gesture="think">思考</button>
+              <button data-gesture="point">指向</button>
+            </div>
+            <div class="subhead">中文语音声道 <span class="hint">中文回复 / 中文情绪演示时生效，可随时切换对比</span></div>
+            <div class="chips zh-channels" id="zhChannelChips">
+              <button data-zh-channel="edge">edge-tts · 自然中文（回落）</button>
+              <button data-zh-channel="kana" class="active">J1 假名转写 · 日语腔中文（默认）</button>
+            </div>
+            <div class="subhead">同一句话，六种情绪 <span class="hint">日语台词走 Irodori v5 · J1；中文按上方声道 + 口型 + 表情实时演出</span></div>
+            <div class="chips speak-demo" id="emotionDemoChips">
+              <button data-demo-emotion="neutral">中性</button>
+              <button data-demo-emotion="relaxed">放松</button>
+              <button data-demo-emotion="happy">开心</button>
+              <button data-demo-emotion="sad">难过</button>
+              <button data-demo-emotion="angry">生气</button>
+              <button data-demo-emotion="surprised">惊讶</button>
+            </div>
+          </section>
+
+          <footer class="foot">
+            数字人链路：情绪语义 → 双大脑（规则表 / OpenAI 兼容 LLM）→ TTS 链（Irodori v5 · J1 · plain：日语原文 / 中文假名转写；再回落 edge-tts → 静音）→ 口型时间轴 → PerformanceClip 契约 → 3D / Live2D 表现层。情绪驱动外观与动作，不改 TTS 的标签或时长。
+          </footer>
+        </aside>
+      </main>
+    </div>
+
+    <audio id="voice" preload="auto"></audio>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

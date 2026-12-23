@@ -1,0 +1,48 @@
+{
+  "_说明": "复制为 config.json 使用；密钥优先读环境变量 DH_LLM_KEY，勿提交仓库",
+  "pipeline": {
+    "default_lang": "zh",
+    "out_dir": "out"
+  },
+  "llm": {
+    "_说明": "三项全填即启用云端；留空则用规则表大脑。示例为阿里百炼 OpenAI 兼容端点",
+    "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+    "api_key": "",
+    "model": "qwen-plus",
+    "temperature": 0.8,
+    "max_tokens": 256,
+    "history_limit": 12
+  },
+  "tts": {
+    "chain": [
+      "irodori",
+      "irodori-kana",
+      "aivis",
+      "gsv",
+      "edge",
+      "silent"
+    ],
+    "_说明": "按序探活；irodori=3080 上 Irodori v5 + J1 日语声线（只接 ja）；irodori-kana=中文拼音→片假名转写后喂 J1（日语腔中文）；中文声道由 zh_channel 选 edge|kana（也可按请求传 zh_channel 临时指定）",
+    "aivis_url": "http://127.0.0.1:10101",
+    "aivis_speaker": null,
+    "gsv_url": "http://127.0.0.1:9880",
+    "gsv_refs_dir": null,
+    "gsv_text_lang": "ja",
+    "gsv_prompt_lang": "ja",
+    "edge_voices": {
+      "ja": "ja-JP-NanamiNeural",
+      "zh": "zh-CN-XiaoxiaoNeural"
+    },
+    "irodori_url": "http://127.0.0.1:8399",
+    "irodori_token": "",
+    "irodori_seed": 0,
+    "plain": true,
+    "zh_channel": "kana"
+  },
+  "art": {
+    "_说明": "立绘批量：本机 ComfyUI 默认 127.0.0.1:8188，也可经 SSH 隧道访问远端服务（注意无鉴权风险）",
+    "comfyui_url": "http://127.0.0.1:8188",
+    "workflow_api": null,
+    "out_dir": "out/art"
+  }
+}

@@ -1,0 +1,771 @@
+{
+  "id": "moon-dialogue",
+  "language": "zh",
+  "text": "月的另一侧永远背对地球。某种意义上，也是一个完美的结界。",
+  "emotion": "relaxed",
+  "duration": 6264,
+  "audio": "audio/moon-dialogue.mp3",
+  "mouth": [
+    {
+      "t": 0,
+      "open": 0.0,
+      "spread": 0.0,
+      "round": 0.0
+    },
+    {
+      "t": 50,
+      "open": 0.0,
+      "spread": 0.0,
+      "round": 0.0
+    },
+    {
+      "t": 100,
+      "open": 0.0,
+      "spread": 0.0,
+      "round": 0.0
+    },
+    {
+      "t": 150,
+      "open": 0.0,
+      "spread": 0.0,
+      "round": 0.0
+    },
+    {
+      "t": 200,
+      "open": 0.915,
+      "spread": 0.0,
+      "round": 0.586
+    },
+    {
+      "t": 250,
+      "open": 0.934,
+      "spread": 0.018,
+      "round": 0.45
+    },
+    {
+      "t": 300,
+      "open": 0.497,
+      "spread": 0.0,
+      "round": 0.38
+    },
+    {
+      "t": 350,
+      "open": 1.0,
+      "spread": 0.054,
+      "round": 0.416
+    },
+    {
+      "t": 400,
+      "open": 0.787,
+      "spread": 0.0,
+      "round": 0.554
+    },
+    {
+      "t": 450,
+      "open": 0.709,
+      "spread": 0.0,
+      "round": 0.455
+    },
+    {
+      "t": 500,
+      "open": 0.627,
+      "spread": 0.093,
+      "round": 0.151
+    },
+    {
+      "t": 550,
+      "open": 0.548,
+      "spread": 0.0,
+      "round": 0.381
+    },
+    {
+      "t": 600,
+      "open": 0.8,
+      "spread": 0.0,
+      "round": 0.618
+    },
+    {
+      "t": 650,
+      "open": 1.0,
+      "spread": 0.0,
+      "round": 0.884
+    },
+    {
+      "t": 700,
+      "open": 0.599,
+      "spread": 0.0,
+      "round": 0.542
+    },
+    {
+      "t": 750,
+      "open": 0.079,
+      "spread": 0.079,
+      "round": 0.0
+    },
+    {
+      "t": 800,
+      "open": 0.123,
+      "spread": 0.123,
+      "round": 0.0
+    },
+    {
+      "t": 850,
+      "open": 0.155,
+      "spread": 0.155,
+      "round": 0.0
+    },
+    {
+      "t": 900,
+      "open": 0.813,
+      "spread": 0.0,
+      "round": 0.529
+    },
+    {
+      "t": 950,
+      "open": 0.832,
+      "spread": 0.068,
+      "round": 0.304
+    },
+    {
+      "t": 1000,
+      "open": 0.646,
+      "spread": 0.091,
+      "round": 0.164
+    },
+    {
+      "t": 1050,
+      "open": 0.284,
+      "spread": 0.046,
+      "round": 0.06
+    },
+    {
+      "t": 1100,
+      "open": 0.038,
+      "spread": 0.006,
+      "round": 0.008
+    },
+    {
+      "t": 1150,
+      "open": 0.0,
+      "spread": 0.0,
+      "round": 0.0
+    },
+    {
+      "t": 1200,
+      "open": 0.629,
+      "spread": 0.0,
+      "round": 0.498
+    },
+    {
+      "t": 1250,
+      "open": 0.822,
+      "spread": 0.0,
+      "round": 0.618
+    },
+    {
+      "t": 1300,
+      "open": 1.0,
+      "spread": 0.0,
+      "round": 0.898
+    },
+    {
+      "t": 1350,
+      "open": 0.934,
+      "spread": 0.0,
+      "round": 0.75
+    },
+    {
+      "t": 1400,
+      "open": 0.732,
+      "spread": 0.0,
+      "round": 0.446
+    },
+    {
+      "t": 1450,
+      "open": 0.896,
+      "spread": 0.085,
+      "round": 0.305
+    },
+    {
+      "t": 1500,
+      "open": 0.792,
+      "spread": 0.0,
+      "round": 0.703
+    },
+    {
+      "t": 1550,
+      "open": 0.424,
+      "spread": 0.0,
+      "round": 0.399
+    },
+    {
+      "t": 1600,
+      "open": 0.77,
+      "spread": 0.0,
+      "round": 0.456
+    },
+    {
+      "t": 1650,
+      "open": 0.893,
+      "spread": 0.0,
+      "round": 0.592
+    },
+    {
+      "t": 1700,
+      "open": 0.393,
+      "spread": 0.0,
+      "round": 0.356
+    },
+    {
+      "t": 1750,
+      "open": 0.871,
+      "spread": 0.0,
+      "round": 0.539
+    },
+    {
+      "t": 1800,
+      "open": 0.877,
+      "spread": 0.0,
+      "round": 0.617
+    },
+    {
+      "t": 1850,
+      "open": 0.116,
+      "spread": 0.0,
+      "round": 0.081
+    },
+    {
+      "t": 1900,
+      "open": 0.571,
+      "spread": 0.0,
+      "round": 0.458
+    },
+    {
+      "t": 1950,
+      "open": 0.77,
+      "spread": 0.0,
+      "round": 0.659
+    },
+    {
+      "t": 2000,
+      "open": 0.339,
+      "spread": 0.0,
+      "round": 0.308
+    },
+    {
+      "t": 2050,
+      "open": 0.149,
+      "spread": 0.149,
+      "round": 0.0
+    },
+    {
+      "t": 2100,
+      "open": 0.246,
+      "spread": 0.246,
+      "round": 0.0
+    },
+    {
+      "t": 2150,
+      "open": 0.485,
+      "spread": 0.0,
+      "round": 0.317
+    },
+    {
+      "t": 2200,
+      "open": 0.659,
+      "spread": 0.056,
+      "round": 0.237
+    },
+    {
+      "t": 2250,
+      "open": 0.657,
+      "spread": 0.116,
+      "round": 0.123
+    },
+    {
+      "t": 2300,
+      "open": 0.428,
+      "spread": 0.022,
+      "round": 0.181
+    },
+    {
+      "t": 2350,
+      "open": 0.057,
+      "spread": 0.009,
+      "round": 0.013
+    },
+    {
+      "t": 2400,
+      "open": 0.0,
+      "spread": 0.0,
+      "round": 0.0
+    },
+    {
+      "t": 2450,
+      "open": 0.0,
+      "spread": 0.0,
+      "round": 0.0
+    },
+    {
+      "t": 2500,
+      "open": 0.0,
+      "spread": 0.0,
+      "round": 0.0
+    },
+    {
+      "t": 2550,
+      "open": 0.0,
+      "spread": 0.0,
+      "round": 0.0
+    },
+    {
+      "t": 2600,
+      "open": 0.0,
+      "spread": 0.0,
+      "round": 0.0
+    },
+    {
+      "t": 2650,
+      "open": 0.0,
+      "spread": 0.0,
+      "round": 0.0
+    },
+    {
+      "t": 2700,
+      "open": 0.0,
+      "spread": 0.0,
+      "round": 0.0
+    },
+    {
+      "t": 2750,
+      "open": 0.0,
+      "spread": 0.0,
+      "round": 0.0
+    },
+    {
+      "t": 2800,
+      "open": 0.0,
+      "spread": 0.0,
+      "round": 0.0
+    },
+    {
+      "t": 2850,
+      "open": 0.0,
+      "spread": 0.0,
+      "round": 0.0
+    },
+    {
+      "t": 2900,
+      "open": 0.0,
+      "spread": 0.0,
+      "round": 0.0
+    },
+    {
+      "t": 2950,
+      "open": 0.0,
+      "spread": 0.0,
+      "round": 0.0
+    },
+    {
+      "t": 3000,
+      "open": 1.0,
+      "spread": 0.0,
+      "round": 0.814
+    },
+    {
+      "t": 3050,
+      "open": 1.0,
+      "spread": 0.0,
+      "round": 0.692
+    },
+    {
+      "t": 3100,
+      "open": 0.819,
+      "spread": 0.0,
+      "round": 0.52
+    },
+    {
+      "t": 3150,
+      "open": 0.36,
+      "spread": 0.36,
+      "round": 0.0
+    },
+    {
+      "t": 3200,
+      "open": 0.878,
+      "spread": 0.0,
+      "round": 0.477
+    },
+    {
+      "t": 3250,
+      "open": 1.0,
+      "spread": 0.0,
+      "round": 0.833
+    },
+    {
+      "t": 3300,
+      "open": 1.0,
+      "spread": 0.0,
+      "round": 0.878
+    },
+    {
+      "t": 3350,
+      "open": 0.672,
+      "spread": 0.0,
+      "round": 0.565
+    },
+    {
+      "t": 3400,
+      "open": 0.615,
+      "spread": 0.0,
+      "round": 0.482
+    },
+    {
+      "t": 3450,
+      "open": 0.71,
+      "spread": 0.0,
+      "round": 0.569
+    },
+    {
+      "t": 3500,
+      "open": 0.79,
+      "spread": 0.0,
+      "round": 0.669
+    },
+    {
+      "t": 3550,
+      "open": 0.837,
+      "spread": 0.0,
+      "round": 0.725
+    },
+    {
+      "t": 3600,
+      "open": 0.793,
+      "spread": 0.0,
+      "round": 0.608
+    },
+    {
+      "t": 3650,
+      "open": 0.485,
+      "spread": 0.485,
+      "round": 0.0
+    },
+    {
+      "t": 3700,
+      "open": 0.48,
+      "spread": 0.48,
+      "round": 0.0
+    },
+    {
+      "t": 3750,
+      "open": 0.728,
+      "spread": 0.007,
+      "round": 0.364
+    },
+    {
+      "t": 3800,
+      "open": 0.867,
+      "spread": 0.228,
+      "round": 0.022
+    },
+    {
+      "t": 3850,
+      "open": 0.641,
+      "spread": 0.1,
+      "round": 0.145
+    },
+    {
+      "t": 3900,
+      "open": 0.378,
+      "spread": 0.0,
+      "round": 0.322
+    },
+    {
+      "t": 3950,
+      "open": 0.05,
+      "spread": 0.0,
+      "round": 0.036
+    },
+    {
+      "t": 4000,
+      "open": 0.0,
+      "spread": 0.0,
+      "round": 0.0
+    },
+    {
+      "t": 4050,
+      "open": 0.0,
+      "spread": 0.0,
+      "round": 0.0
+    },
+    {
+      "t": 4100,
+      "open": 0.0,
+      "spread": 0.0,
+      "round": 0.0
+    },
+    {
+      "t": 4150,
+      "open": 0.0,
+      "spread": 0.0,
+      "round": 0.0
+    },
+    {
+      "t": 4200,
+      "open": 0.0,
+      "spread": 0.0,
+      "round": 0.0
+    },
+    {
+      "t": 4250,
+      "open": 0.84,
+      "spread": 0.0,
+      "round": 0.66
+    },
+    {
+      "t": 4300,
+      "open": 0.98,
+      "spread": 0.0,
+      "round": 0.665
+    },
+    {
+      "t": 4350,
+      "open": 0.62,
+      "spread": 0.62,
+      "round": 0.0
+    },
+    {
+      "t": 4400,
+      "open": 0.517,
+      "spread": 0.517,
+      "round": 0.0
+    },
+    {
+      "t": 4450,
+      "open": 0.788,
+      "spread": 0.0,
+      "round": 0.588
+    },
+    {
+      "t": 4500,
+      "open": 0.761,
+      "spread": 0.0,
+      "round": 0.639
+    },
+    {
+      "t": 4550,
+      "open": 0.528,
+      "spread": 0.0,
+      "round": 0.403
+    },
+    {
+      "t": 4600,
+      "open": 0.232,
+      "spread": 0.232,
+      "round": 0.0
+    },
+    {
+      "t": 4650,
+      "open": 0.966,
+      "spread": 0.074,
+      "round": 0.361
+    },
+    {
+      "t": 4700,
+      "open": 0.691,
+      "spread": 0.0,
+      "round": 0.497
+    },
+    {
+      "t": 4750,
+      "open": 0.75,
+      "spread": 0.0,
+      "round": 0.503
+    },
+    {
+      "t": 4800,
+      "open": 0.846,
+      "spread": 0.237,
+      "round": 0.0
+    },
+    {
+      "t": 4850,
+      "open": 0.679,
+      "spread": 0.0,
+      "round": 0.549
+    },
+    {
+      "t": 4900,
+      "open": 0.817,
+      "spread": 0.0,
+      "round": 0.693
+    },
+    {
+      "t": 4950,
+      "open": 0.605,
+      "spread": 0.0,
+      "round": 0.434
+    },
+    {
+      "t": 5000,
+      "open": 0.726,
+      "spread": 0.111,
+      "round": 0.168
+    },
+    {
+      "t": 5050,
+      "open": 0.743,
+      "spread": 0.0,
+      "round": 0.522
+    },
+    {
+      "t": 5100,
+      "open": 0.327,
+      "spread": 0.219,
+      "round": 0.0
+    },
+    {
+      "t": 5150,
+      "open": 0.53,
+      "spread": 0.0,
+      "round": 0.414
+    },
+    {
+      "t": 5200,
+      "open": 0.07,
+      "spread": 0.07,
+      "round": 0.0
+    },
+    {
+      "t": 5250,
+      "open": 0.124,
+      "spread": 0.124,
+      "round": 0.0
+    },
+    {
+      "t": 5300,
+      "open": 0.601,
+      "spread": 0.0,
+      "round": 0.461
+    },
+    {
+      "t": 5350,
+      "open": 0.659,
+      "spread": 0.0,
+      "round": 0.402
+    },
+    {
+      "t": 5400,
+      "open": 0.333,
+      "spread": 0.0,
+      "round": 0.275
+    },
+    {
+      "t": 5450,
+      "open": 0.044,
+      "spread": 0.038,
+      "round": 0.0
+    },
+    {
+      "t": 5500,
+      "open": 0.205,
+      "spread": 0.205,
+      "round": 0.0
+    },
+    {
+      "t": 5550,
+      "open": 0.513,
+      "spread": 0.0,
+      "round": 0.388
+    },
+    {
+      "t": 5600,
+      "open": 0.74,
+      "spread": 0.0,
+      "round": 0.448
+    },
+    {
+      "t": 5650,
+      "open": 0.326,
+      "spread": 0.009,
+      "round": 0.153
+    },
+    {
+      "t": 5700,
+      "open": 0.043,
+      "spread": 0.002,
+      "round": 0.018
+    },
+    {
+      "t": 5750,
+      "open": 0.0,
+      "spread": 0.0,
+      "round": 0.0
+    },
+    {
+      "t": 5800,
+      "open": 0.0,
+      "spread": 0.0,
+      "round": 0.0
+    },
+    {
+      "t": 5850,
+      "open": 0.0,
+      "spread": 0.0,
+      "round": 0.0
+    },
+    {
+      "t": 5900,
+      "open": 0.0,
+      "spread": 0.0,
+      "round": 0.0
+    },
+    {
+      "t": 5950,
+      "open": 0.0,
+      "spread": 0.0,
+      "round": 0.0
+    },
+    {
+      "t": 6000,
+      "open": 0.0,
+      "spread": 0.0,
+      "round": 0.0
+    },
+    {
+      "t": 6050,
+      "open": 0.0,
+      "spread": 0.0,
+      "round": 0.0
+    },
+    {
+      "t": 6100,
+      "open": 0.0,
+      "spread": 0.0,
+      "round": 0.0
+    },
+    {
+      "t": 6150,
+      "open": 0.0,
+      "spread": 0.0,
+      "round": 0.0
+    },
+    {
+      "t": 6200,
+      "open": 0.0,
+      "spread": 0.0,
+      "round": 0.0
+    },
+    {
+      "t": 6264,
+      "open": 0,
+      "spread": 0,
+      "round": 0
+    }
+  ],
+  "provenance": {
+    "clip": "数字人管线/out/clip_1130b23a.json",
+    "limitation": "Amplitude envelope and spectral shape from the actual waveform; visual lip shapes are approximate, not phoneme-accurate.",
+    "mode": "audio-envelope"
+  }
+}

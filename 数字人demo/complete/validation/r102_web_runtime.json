@@ -1,0 +1,26 @@
+{
+  "page": "http://127.0.0.1:8791/数字人demo/complete/?v=r102",
+  "checked": "2026-12-23 Asia/Shanghai",
+  "result": "pass",
+  "network_resource": "/数字人3D/v2/export/r102/Renko_3D_v2_r102.glb",
+  "encoded_bytes": 16423344,
+  "rig_ready": true,
+  "animated_3d_eye_objects": 16,
+  "face_meshes_with_morphs": 17,
+  "hair_spring_bones_active": 50,
+  "r56_2d_eye_overlay_disabled": true,
+  "runtime_morphs": {
+    "Face": 30,
+    "R65_Brows": 13,
+    "r100_Lash_L_screen": 8,
+    "r100_Lash_R_screen": 8,
+    "r100_Crease_L_screen": 8,
+    "r100_Crease_R_screen": 8,
+    "ten_internal_shells": "2 each (Blink and the matching side key)"
+  },
+  "review": {
+    "rest_gaze": "r102_web_rest.png",
+    "Blink": "r102_web_blink.png",
+    "method": "Reloaded the live page on r102, observed automatic idle/gaze, then set the exported Blink influence to 1 in the running rig for a deterministic screenshot. The original _applyMorphs function was restored and the page was left running normally."
+  }
+}

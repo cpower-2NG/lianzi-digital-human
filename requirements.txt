@@ -1,0 +1,4 @@
+# Python 3.12 实测通过；仅运行观察台与 TTS 回落链所需
+edge-tts==7.3.1
+mutagen==1.48.1
+pypinyin==0.55.0

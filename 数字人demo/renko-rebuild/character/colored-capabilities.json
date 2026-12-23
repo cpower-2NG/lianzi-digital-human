@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "character": "renko",
+  "assetVersion": "colored-cutout-02-motion",
+  "production": false,
+  "binding": {
+    "state": "acceptance-prototype",
+    "reason": "Renders the accepted coloured PSD without repainting; 2026-12-20 extended motion system (head pitch/yaw, body bounce, arm swing, back-hair sway). Hat, front hair and bow stay rigid with the head to keep the seam closed."
+  },
+  "controls": {
+    "eyeOpenL": { "range": [0, 1], "default": 1 },
+    "eyeOpenR": { "range": [0, 1], "default": 1 },
+    "eyeSmile": { "range": [0, 1], "default": 0 },
+    "gazeX": { "range": [-1, 1], "default": 0 },
+    "gazeY": { "range": [-1, 1], "default": 0 },
+    "browY": { "range": [-1, 1], "default": 0 },
+    "mouthOpen": { "range": [0, 1], "default": 0 },
+    "mouthSpread": { "range": [-0.5, 1], "default": 0 },
+    "mouthRound": { "range": [-0.5, 1], "default": 0 },
+    "mouthSmile": { "range": [0, 1], "default": 0 },
+    "headTilt": { "range": [-12, 12], "default": 0 },
+    "headY": { "range": [-0.5, 0.5], "default": 0 },
+    "headPitch": { "range": [-0.7, 1.15], "default": 0 },
+    "headYaw": { "range": [-1, 1], "default": 0 },
+    "headX": { "range": [-1, 1], "default": 0 },
+    "bodySway": { "range": [-2.6, 2.6], "default": 0 },
+    "bodyBounce": { "range": [-0.8, 1], "default": 0 },
+    "breath": { "range": [0, 1.4], "default": 0 },
+    "hairSway": { "range": [-1, 1], "default": 0 },
+    "armSwingL": { "range": [-1, 1], "default": 0 },
+    "armSwingR": { "range": [-1, 1], "default": 0 }
+  },
+  "actions": {
+    "idle": { "duration": null, "loop": true },
+    "listening": { "duration": null, "loop": true },
+    "thinking": { "duration": null, "loop": true },
+    "nod": { "duration": 980, "loop": false },
+    "shake": { "duration": 980, "loop": false },
+    "tiltLeft": { "duration": 1050, "loop": false },
+    "tiltRight": { "duration": 1050, "loop": false },
+    "lookAround": { "duration": 2600, "loop": false },
+    "surprise": { "duration": 760, "loop": false },
+    "breatheDeep": { "duration": 2800, "loop": false }
+  },
+  "notInFirstRelease": ["back view", "full-body locomotion"]
+}

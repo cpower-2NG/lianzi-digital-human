@@ -1,0 +1,418 @@
+{
+  "file": "数字人3D/v2/export/r102/Renko_3D_v2_r102.glb",
+  "bytes": 16423344,
+  "sha256": "fb96a0414ca40ece44884d0c8afb7cf6e08214ef4c46073c7a32da1aa4dc72d2",
+  "glb_version": 2,
+  "nodes": 244,
+  "meshes": 104,
+  "skins": 1,
+  "joints": 137,
+  "animations": 0,
+  "core_joints_present": {
+    "J_Bip_C_Head": true,
+    "J_Adj_L_FaceEye": true,
+    "J_Adj_R_FaceEye": true
+  },
+  "hair_child_joints": [
+    "HairJoint-0db13061-2c8b-4731-b8fe-864e6080e928-B2",
+    "HairJoint-0db13061-2c8b-4731-b8fe-864e6080e928-B3",
+    "HairJoint-1ab438c8-7662-4380-9858-23f300f6c595-B2",
+    "HairJoint-3e473c0c-8279-48c2-89f4-1210d66869f9-B2",
+    "HairJoint-3e473c0c-8279-48c2-89f4-1210d66869f9-B3",
+    "HairJoint-6d9c818f-ed94-4f17-a332-09e58964f5de-B2",
+    "HairJoint-6d9c818f-ed94-4f17-a332-09e58964f5de-B3",
+    "HairJoint-6d601c59-2c9b-428e-ac14-a6d790c24324-B2",
+    "HairJoint-7ff5fb53-379e-4c21-8550-d8cdd9897c75-B2",
+    "HairJoint-13e01abf-f503-4a07-a66f-e746d3276851-B2",
+    "HairJoint-051a7dfd-721e-44bf-9ceb-3b2117bf45c1-B2",
+    "HairJoint-051a7dfd-721e-44bf-9ceb-3b2117bf45c1-B3",
+    "HairJoint-97d2c5b4-4bf5-4777-8502-0a7d5b5d1e97-B2",
+    "HairJoint-47328f54-5b10-4eed-86a0-664ba54b2fad-B2",
+    "HairJoint-098820b3-4aa3-48c9-94a4-2c89e3d2ac8b-B2",
+    "HairJoint-1275757f-6fe5-4d78-be03-7138f9d26007-B2",
+    "HairJoint-39978425-d125-4c40-8806-32f61b76cdc5-B2",
+    "HairJoint-74486861-7fd4-4229-a39c-53391b427112-B2",
+    "HairJoint-a3d11577-b757-46db-8937-6176fcaa4e65-B2",
+    "HairJoint-e9356468-a496-4b6f-b576-dc4a5b963d4d-B2"
+  ],
+  "morph_meshes": {
+    "Face": {
+      "targets_first_prim": 30,
+      "targets_per_primitive": [
+        30,
+        30
+      ],
+      "names": [
+        "Blink",
+        "Blink_L",
+        "Blink_R",
+        "EyeHalf",
+        "EyeNarrow",
+        "EyeSmile",
+        "Joy",
+        "Fun",
+        "EyeSmile_L",
+        "EyeSmile_R",
+        "A",
+        "I",
+        "U",
+        "E",
+        "O",
+        "MouthSmile",
+        "MouthSmileOpen",
+        "MouthFrown",
+        "MouthO",
+        "MouthInnerUp",
+        "MouthInnerDown",
+        "TeethUpper",
+        "TeethLower",
+        "TongueUp",
+        "TongueDown",
+        "TongueOut",
+        "TongueBack",
+        "Angry",
+        "Sorrow",
+        "Surprised"
+      ]
+    },
+    "R65_Brows": {
+      "targets_first_prim": 13,
+      "targets_per_primitive": [
+        13
+      ],
+      "names": [
+        "Angry",
+        "BrowDown",
+        "EyeNarrow",
+        "Sorrow",
+        "BrowDownSoft",
+        "Surprised",
+        "BrowUp",
+        "BrowUpSoft",
+        "BrowUpWide",
+        "EyeWide",
+        "Joy",
+        "Fun",
+        "EyeSmile"
+      ]
+    },
+    "r100_Crease_L_screen": {
+      "targets_first_prim": 8,
+      "targets_per_primitive": [
+        8
+      ],
+      "names": [
+        "Blink",
+        "Blink_L",
+        "EyeHalf",
+        "EyeNarrow",
+        "EyeSmile",
+        "Joy",
+        "Fun",
+        "EyeSmile_L"
+      ]
+    },
+    "r100_Crease_R_screen": {
+      "targets_first_prim": 8,
+      "targets_per_primitive": [
+        8
+      ],
+      "names": [
+        "Blink",
+        "Blink_R",
+        "EyeHalf",
+        "EyeNarrow",
+        "EyeSmile",
+        "Joy",
+        "Fun",
+        "EyeSmile_R"
+      ]
+    },
+    "r100_Highlight_Dot_L_screen": {
+      "targets_first_prim": 2,
+      "targets_per_primitive": [
+        2
+      ],
+      "names": [
+        "Blink",
+        "Blink_L"
+      ]
+    },
+    "r100_Highlight_Dot_R_screen": {
+      "targets_first_prim": 2,
+      "targets_per_primitive": [
+        2
+      ],
+      "names": [
+        "Blink",
+        "Blink_R"
+      ]
+    },
+    "r100_Highlight_Main_L_screen": {
+      "targets_first_prim": 2,
+      "targets_per_primitive": [
+        2
+      ],
+      "names": [
+        "Blink",
+        "Blink_L"
+      ]
+    },
+    "r100_Highlight_Main_R_screen": {
+      "targets_first_prim": 2,
+      "targets_per_primitive": [
+        2
+      ],
+      "names": [
+        "Blink",
+        "Blink_R"
+      ]
+    },
+    "r100_Highlight_Side_L_screen": {
+      "targets_first_prim": 2,
+      "targets_per_primitive": [
+        2
+      ],
+      "names": [
+        "Blink",
+        "Blink_L"
+      ]
+    },
+    "r100_Highlight_Side_R_screen": {
+      "targets_first_prim": 2,
+      "targets_per_primitive": [
+        2
+      ],
+      "names": [
+        "Blink",
+        "Blink_R"
+      ]
+    },
+    "r100_Iris_L_screen": {
+      "targets_first_prim": 2,
+      "targets_per_primitive": [
+        2
+      ],
+      "names": [
+        "Blink",
+        "Blink_L"
+      ]
+    },
+    "r100_Iris_R_screen": {
+      "targets_first_prim": 2,
+      "targets_per_primitive": [
+        2
+      ],
+      "names": [
+        "Blink",
+        "Blink_R"
+      ]
+    },
+    "r100_Lash_L_screen": {
+      "targets_first_prim": 8,
+      "targets_per_primitive": [
+        8
+      ],
+      "names": [
+        "Blink",
+        "Blink_L",
+        "EyeHalf",
+        "EyeNarrow",
+        "EyeSmile",
+        "Joy",
+        "Fun",
+        "EyeSmile_L"
+      ]
+    },
+    "r100_Lash_R_screen": {
+      "targets_first_prim": 8,
+      "targets_per_primitive": [
+        8
+      ],
+      "names": [
+        "Blink",
+        "Blink_R",
+        "EyeHalf",
+        "EyeNarrow",
+        "EyeSmile",
+        "Joy",
+        "Fun",
+        "EyeSmile_R"
+      ]
+    },
+    "r100_Sclera_L_screen": {
+      "targets_first_prim": 2,
+      "targets_per_primitive": [
+        2
+      ],
+      "names": [
+        "Blink",
+        "Blink_L"
+      ]
+    },
+    "r100_Sclera_R_screen": {
+      "targets_first_prim": 2,
+      "targets_per_primitive": [
+        2
+      ],
+      "names": [
+        "Blink",
+        "Blink_R"
+      ]
+    }
+  },
+  "skinned_mesh_nodes": 104,
+  "eye_mesh_bindings": {
+    "R65_Brows": {
+      "vertices": 1524,
+      "weight_not_single_one": 0,
+      "bone": [
+        "J_Bip_C_Head"
+      ]
+    },
+    "r100_Crease_L_screen": {
+      "vertices": 43,
+      "weight_not_single_one": 0,
+      "bone": [
+        "J_Bip_C_Head"
+      ]
+    },
+    "r100_Crease_R_screen": {
+      "vertices": 43,
+      "weight_not_single_one": 0,
+      "bone": [
+        "J_Bip_C_Head"
+      ]
+    },
+    "r100_Highlight_Dot_L_screen": {
+      "vertices": 393,
+      "weight_not_single_one": 0,
+      "bone": [
+        "J_Adj_L_FaceEye"
+      ]
+    },
+    "r100_Highlight_Dot_R_screen": {
+      "vertices": 393,
+      "weight_not_single_one": 0,
+      "bone": [
+        "J_Adj_R_FaceEye"
+      ]
+    },
+    "r100_Highlight_Main_L_screen": {
+      "vertices": 393,
+      "weight_not_single_one": 0,
+      "bone": [
+        "J_Adj_L_FaceEye"
+      ]
+    },
+    "r100_Highlight_Main_R_screen": {
+      "vertices": 393,
+      "weight_not_single_one": 0,
+      "bone": [
+        "J_Adj_R_FaceEye"
+      ]
+    },
+    "r100_Highlight_Side_L_screen": {
+      "vertices": 393,
+      "weight_not_single_one": 0,
+      "bone": [
+        "J_Adj_L_FaceEye"
+      ]
+    },
+    "r100_Highlight_Side_R_screen": {
+      "vertices": 393,
+      "weight_not_single_one": 0,
+      "bone": [
+        "J_Adj_R_FaceEye"
+      ]
+    },
+    "r100_Iris_L_screen": {
+      "vertices": 3585,
+      "weight_not_single_one": 0,
+      "bone": [
+        "J_Adj_L_FaceEye"
+      ]
+    },
+    "r100_Iris_R_screen": {
+      "vertices": 3585,
+      "weight_not_single_one": 0,
+      "bone": [
+        "J_Adj_R_FaceEye"
+      ]
+    },
+    "r100_Lash_L_screen": {
+      "vertices": 3591,
+      "weight_not_single_one": 0,
+      "bone": [
+        "J_Bip_C_Head"
+      ]
+    },
+    "r100_Lash_R_screen": {
+      "vertices": 3591,
+      "weight_not_single_one": 0,
+      "bone": [
+        "J_Bip_C_Head"
+      ]
+    },
+    "r100_LowerLid_L_screen": {
+      "vertices": 36,
+      "weight_not_single_one": 0,
+      "bone": [
+        "J_Bip_C_Head"
+      ]
+    },
+    "r100_LowerLid_R_screen": {
+      "vertices": 36,
+      "weight_not_single_one": 0,
+      "bone": [
+        "J_Bip_C_Head"
+      ]
+    },
+    "r100_Sclera_L_screen": {
+      "vertices": 2113,
+      "weight_not_single_one": 0,
+      "bone": [
+        "J_Bip_C_Head"
+      ]
+    },
+    "r100_Sclera_R_screen": {
+      "vertices": 2113,
+      "weight_not_single_one": 0,
+      "bone": [
+        "J_Bip_C_Head"
+      ]
+    }
+  },
+  "materials_r100_S96": [
+    "r100_S96_Crease",
+    "r100_S96_Highlight",
+    "r100_S96_HighlightSoft",
+    "r100_S96_IrisPaint",
+    "r100_S96_LashInk",
+    "r100_S96_LowerInk",
+    "r100_S96_ScleraPaint"
+  ],
+  "emission_only_S96": true,
+  "images": [
+    "body",
+    "tops",
+    "hair_r37_fluff",
+    "hair_r37_base",
+    "hair_r37_volume",
+    "F00_000_FaceMouth_00",
+    "r102_face",
+    "iris_s99",
+    "sclera_s99"
+  ],
+  "checks": {
+    "137_joints": true,
+    "20_hair_child_joints": true,
+    "face_30_targets": true,
+    "all_mesh_nodes_skinned": true,
+    "no_exported_animation": true,
+    "r102_face_texture_embedded": true,
+    "closure_tuck_on_all_10_internal_shells": true,
+    "lash_and_crease_follow_8_keys": true,
+    "all_eye_layers_single_weight": true
+  }
+}
