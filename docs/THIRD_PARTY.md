@@ -15,7 +15,7 @@
 |---|---|---|
 | VRoid hakatashi Sendagaya Shino 素体、Darkness Shibu 头发等 | r102 3D 的骨架/脸部/衣服/发型基础 | 原始素材为 CC0；本项目在其上大量改造、重新绑定与加眼部细节。详见原工程 `数字人3D/v2/交付说明.md`（未全部收入公开仓库） |
 | 东方 Project / 宇佐见莲子 | 二创角色设定与同人企划背景 | 非官方、非商业；角色权利归原作方，本仓库不授予再商业化许可 |
-| GPT 生图 / Nano Banana 3（Gemini 网页版） | 2D 彩绘母稿/候选、3D 彩绘参考 | 生成后经作者筛选/补画；输出作为课程作品使用；AI 生成素材的版权与合规因地区而异，再使用前请自查 |
+| GPT 生图 / Nano Banana 3（Gemini 网页版） | GPT 图是最终 2D 彩绘母稿的源头；Nano Banana 3 仅作候选评估、未进入最终母稿 | 生成后经作者筛选/补画；输出作为课程作品使用；AI 生成素材的版权与合规因地区而异，再使用前请自查 |
 | Three.js r187 | WebGL 渲染与 GLTFLoader 等 | MIT；许可原文保留在 `数字人demo/complete/vendor/three/LICENSE` |
 | Irodori v5 | 日语 TTS 底座 | 开源项目；本仓库不重发底座权重，请按上游许可自行获取 |
 | edge-tts / mutagen / pypinyin | 回落 TTS 与音频/转写依赖 | 仅列于 `requirements.txt`，按各自开源许可使用，不随仓库再分发源码 |

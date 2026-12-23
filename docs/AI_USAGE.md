@@ -11,7 +11,7 @@
 |---|---|---|---|
 | 3D 管线、着色、眼部绑定、Web 集成等代码与渲染迭代 | 智谱 GLM（bigmodel 平台） | **ZCode** 编程 Agent | 作者提出需求、设验收标准、看渲染对比、决定采用哪个候选；人工审过结果与边界 |
 | 本次收尾整合：清理 3D/Live2D/J1 plain 的最终组合、写仓库、写本说明、论文与 PPT 的初稿编排、格式检查与数值复核 | **DeepSeek Flash（deepseek-flash）** | **DeepSeek Harness** 多智能体（写作、排版、核对分工） | 作者决定题目/口径/AI 声明，审阅与确认；AI 按课程公告和现有工程事实执行 |
-| 2D 彩色原画、3D 彩绘/表情参考候选 | GPT 生图 + Nano Banana 3（Gemini 网页版） | 图像生成模型 / 平台 | 作者提供设定与提示、筛选候选、删改补画、确定最终分层；AI 不是无限量直接产出最终资产 |
+| 2D 彩色原画、3D 彩绘/表情参考候选 | GPT 生图；Nano Banana 3（Gemini 网页版）仅评估候选 | 图像生成模型 / 平台 | 作者提供设定与提示、筛选候选、删改补画、确定最终分层。最终 22 层母稿来自 GPT 1280×1280 图经 See-through 拆层的 V4；Nano Banana C 版未进入最终母稿；AI 不是无限量直接产出最终资产 |
 | TTS 声线适配器 J1 | Irodori v5 为开源底座；**J1 是作者自己训练的说话人嵌入/适配器** | 自写训练流程 | 训练数据、训练、试听由作者完成；不是把现成商业音色当作原创 |
 | 对话规则/可选 LLM 接口 | 无 LLM 时 RuleBrain（手写字符规则）；可选任何 OpenAI 兼容聊天端点 | — | **当前默认不调用云端大模型**；ai-vtuber / ccSwitch / DeepSeek Flash 作为对话大脑只是后续计划，未接入 |
 
@@ -41,4 +41,4 @@
 
 ## 5. 可粘贴到论文的短版
 
-> **AI 使用声明**：本文及配套系统的制作使用了 AI 工具。代码开发、3D 渲染与绑定迭代主要使用智谱 GLM（bigmodel 平台）与 ZCode Agent；本次整合、论文/PPT 编排与复核使用 DeepSeek Flash（deepseek-flash）与 DeepSeek Harness 多智能体；美术候选使用 GPT 生图与 Nano Banana 3（Gemini 网页版），经作者筛选与补画后使用；J1 由作者在 Irodori v5 之上自训，属说话人适配器。选题来自作者的东方同人游戏《月的另一侧》中的数字人 NPC 需求，随后由作者从情绪 TTS 收敛至多模态表演工程。AI 产出均已由作者审阅，作者对全部内容和提交负责；AI 不是小组成员。模型、Harness 与具体分工详见公开仓库 docs/AI_USAGE.md。
+> **AI 使用声明**：本文及配套系统的制作使用了 AI 工具。代码开发、3D 渲染与绑定迭代主要使用智谱 GLM（bigmodel 平台）与 ZCode Agent；本次整合、论文/PPT 编排与复核使用 DeepSeek Flash（deepseek-flash）与 DeepSeek Harness 多智能体；最终 2D 彩绘母稿来自 GPT 生图候选（经 See-through 拆层并由作者筛选、补画、修形），Nano Banana 3（Gemini 网页版）仅作候选评估、未进入最终母稿；J1 由作者在 Irodori v5 之上自训，属说话人适配器。选题来自作者的东方同人游戏《月的另一侧》中的数字人 NPC 需求，随后由作者从情绪 TTS 收敛至多模态表演工程。AI 产出均已由作者审阅，作者对全部内容和提交负责；AI 不是小组成员。模型、Harness 与具体分工详见公开仓库 docs/AI_USAGE.md。
