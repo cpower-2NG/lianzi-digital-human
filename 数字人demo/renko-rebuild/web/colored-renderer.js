@@ -366,7 +366,9 @@ export class ColoredRenkoRenderer {
     // 2026-12-21 口型修正 + 关键形：闭嘴线（10-mouth）与张嘴层互斥交叉淡入淡出。
     // 张嘴由 3 个派生关键形按 spread/round 权重混合：09 中性 / 23 展唇 / 24 圆唇
     // （23/24 由 tools/build_mouth_keyforms.py 从 09 派生；缺失时退化为旧的单一缩放公式）。
-    const openMix = clamp(open * 2.6);
+    // 2.6 会在 open=0.385 就饱和，音频包络的 0.2~0.6 变化全被抹平；1.5 保留渐变，
+    // 峰值约 0.6 可接近完全张嘴，停顿仍然完全闭嘴。
+    const openMix = clamp(open * 1.5);
     const hasKeyforms = Boolean(this.layers[23] && this.layers[24]);
     // 单一主导关键形 + 中性形淡入淡出（两个不同形状直接 50/50 叠加会双描边）：
     // 用 0.12..0.60 的快速交叉区避免中间帧重影；主导形切换带滞回与连续帧防抖，

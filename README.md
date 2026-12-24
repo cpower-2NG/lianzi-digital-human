@@ -9,7 +9,9 @@
 
 ![莲子数字人观测台 · 3D 模型与真实对话](docs/images/observatory_3d.png)
 
-*观测台 1440×1120 实拍（2026-12-23，接入 r102 3D、J1 plain 语音和最新 Live2D 彩色原画）：上方是实际对话记录，下方是可解释的观测面板和表演控制。*
+*观测台 1440×1120 实拍（2026-12-24，接入 r102 3D、J1 plain 语音、播出音频包络口型和最新 Live2D 彩色原画）：上方是实际对话记录，下方是可解释的观测面板和表演控制。*
+
+> 🎬 **24.94 秒演示视频**：[`docs/video/demo_2d3d.mp4`](docs/video/demo_2d3d.mp4)（1440×1120 / 25 fps / H.264 + AAC）。片头后先在 **3D** 视图用中文提问并回答，再切到 **Live2D 式彩色原画**用日文回答；口型由该句实际播出 WAV 的 40 ms RMS 包络实时驱动。分镜、台词与边界见 [`docs/VIDEO_SCRIPT.md`](docs/VIDEO_SCRIPT.md)。
 
 ## ✨ 这个项目是什么
 
@@ -21,7 +23,7 @@
 | **2D 彩绘** | 彩色原画 · 自研分层层形变运行时 v2（22 层 + 帽底层） | 22 张图层在浏览器里做伪 3D 转头、眨眼、口型与弹簧发摆；可和 3D 在同一个观测台一键切换 |
 | **声音与表演** | Irodori v5 + **自训 J1 说话人嵌入**，**plain 固定**；中文走拼音→假名近似转写，日文走 J1 原文 | 同一句话只走一条清晰的声音策略：**不做情绪 tag 注入，不让情绪改写 TTS 标签/时长**；情绪只驱动表情与动作 |
 
-中心是统一的 **PerformanceClip**：一段话由哪个大脑生成、用了哪个声道、实际走了哪家 TTS、口型来自什么估计量、延时多少，都能在页面里看见——这就是名字里的「观测台」。
+中心是统一的 **PerformanceClip**：一段话由哪个大脑生成、用了哪个声道、实际走了哪家 TTS、口型由 WAV 包络还是旧文本估算驱动、延时多少，都能在页面里看见——这就是名字里的「观测台」。
 
 <p align="center">
   <img src="docs/images/observatory_2d.png" alt="观测台的 Live2D 彩色原画视图" width="100%">
@@ -91,15 +93,16 @@ python 数字人管线/server.py --port 8791
 
 - **资产**：一张 1280×1280 的彩绘母稿经 See-Through 拆为原始图层，作者筛选并补画后得到 22 张运行时图层，另加 `hat-under` 共 23 张 PNG；全部在 `数字人demo/renko-rebuild/art/colored-renko/`。
 - **引擎**：`web/colored-renderer.js` 做透视/图层几何，`web/colored-renko/renko-motion.js` 用六个情绪 × 三种状态的轨道与 PCHIP C1 插值，`secondary-physics.js` 做弹簧发摆与配重，`web/controller.js` 做动作交叉淡入（约 160 ms）。头向左右/上下有软限位（每日 ±12°、最多 ±14° 一类实验值在 README 的原始设计稿中）。
-- **边界要说清**：这是**自研的分层渲染 / 伪 3D 形变运行时**，不是 Cubism，也不运行 `.moc3`；口型是近似 keyform 拉伸，不能宣称任意角度、任意遮挡都物理正确。这样可以诚实地说「Live2D 式彩色原画」，而不是「官方 Live2D 模型」。
+- **边界要说清**：这是**自研的分层渲染 / 伪 3D 形变运行时**，不是 Cubism，也不运行 `.moc3`；口型是近似 keyform 拉伸，不能宣称任意角度、任意遮挡都物理正确。这样可以诚实地说「Live2D 式彩色原画」，而不是「官方 Live2D 模型」。调研阶段比较过 Zipzi / Cubism 等路线，但 **Zipzi 只留在选型笔记里，没有接入本仓库的运行链**；图像拆层使用 See-Through 模型，2D 运行时是作者与 AI 协作编写的 Canvas2D 程序动画，不是我们训练的一个 2D 神经网络。
 - **与 3D 共享表演**：页面切换到「Live2D · 彩色原画 22 层」后，同一个 emotion 语义同时驱动 2D 的头部/眼睛/嘴/发摆和 3D 的姿态与表情。
 
 ### 3）声音：J1 plain 与统一表演通道
 
 - **Irodori v5 / J1**：底座为 Irodori v5 日语 TTS，作者自训了 J1 speaker embedding（`checkpoint_final.speaker.safetensors`，bf16）。J1 是**作者训练的声音适配器**，不是宣称从零训练了基础大模型。
-- **plain 固定**：中文假名与日文原文都走 `synth(... emotion=neutral)` 的 plain 路径；旧版把 `[happy]` 等标签注入文本、再让情绪改变韵律时长的做法只保留在研究记录里，**已不在默认路径**。2026-12-23 实机复测：中文「月亮为什么总跟着我们走？」→ `irodori-kana` / `plain` / 44 visemes；日文「月の裏側について教えて。」→ `irodori` / `plain` / 30 visemes。
+- **plain 固定**：中文假名与日文原文都走 `synth(... emotion=neutral)` 的 plain 路径；旧版把 `[happy]` 等标签注入文本、再让情绪改变韵律时长的做法只保留在研究记录里，**已不在默认路径**。2026-12-23 实机复测：中文「月亮为什么总跟着我们走？」→ `irodori-kana` / `plain` / 44 visemes；日文「月の裏側について教えて。」→ `irodori` / `plain` / 30 visemes（44/30 是 API 兼容字段里旧文本估算的数量，最终口型改由下面 WAV 包络驱动）。作者本人在 RTX 3080 上训练并盲听筛了多组声线，J1 是其中选定的说话人适配器。
 - **假名转写**：`dhcore/zh2kana.py` 用 pypinyin 的拼音转成片假名近似读音；这是「日语声线念中文」的趣味声道，非普通话识别或 TTS 的替代。
-- **口型**：`tools/audio/lipsync_zh.py` / `lipsync_ja.py` 根据文本粗估口型时值，再按实际音频时长缩放为 viseme 时间轴（text-estimator，不是音素强制对齐）；所以观测台里会如实显示它的来源。
+- **口型（12-24 最终修改）**：默认不再用文本 visemes 直接驱动嘴。浏览器先解码本次 `clip.audio.url` 的 WAV，按 40 ms 帧求 RMS→dB，以小分位/高分位作底噪与峰值，门限之上归一为 `u`，开合 `0.62·u^1.3`，起音 24 ms / 收音 60 ms，低于阈值的停顿归零。它只驱动张嘴（3D 的 A 形与 2D 的开放层 ×1.5），**不再猜展唇/圆唇形**，所以不会逐音素切来切去。这是句级包络、不是音素强制对齐，也不声称是音素级 lip-sync。API 仍保留 `text-estimator` 的 `visemes` 字段用于兼容/无音频回落；页面在包络生效后把 `providers.lipsync` 改为 `audio-envelope`。
+- **旧口型（研究路径）**：`tools/audio/lipsync_zh.py` / `lipsync_ja.py` 根据文本粗估口型时值，再按实际音频时长缩放为 viseme 时间轴（text-estimator，不是音素强制对齐）；最终展示录音不再用它驱动嘴型。
 - **观测**：`POST /api/turn` 返回 `reply / emotion / tts_channel / tts_style / providers / audio / visemes / timings`；页面显示状态机、当前模型、实际 TTS 声道与来源。
 
 ## 🗺 架构一览
@@ -112,9 +115,10 @@ dhcore/server.py ── Orchestrator.turn
                          ├─ RuleBrain（默认）或可选的 OpenAI 兼容 LLMBrain
                          ├─ TTS 编排：J1/Irodori (plain) → 回落 → edge → silent
                          ├─ zh2kana（仅中文 kana 声道）
-                         ├─ lipsync … → viseme 时间轴
+                         ├─ lipsync … → visemes[]（旧估计量，保留为兼容/回落）
                          └─ PerformanceClip（reply/emotion/providers/…）
     │
+    ├─ 浏览器解码 clip.audio.url → 40 ms RMS 包络 → 3D/2D 共用 mouthOpen
     ├─ three-rig.js  → r102 GLB（137 joints / 30 Face morphs / 50 hair springs）
     └─ live2d-rig.js → 22 层彩色原画 + 轨道运动 + 弹簧 + 口型关键形
 ```
@@ -126,11 +130,11 @@ dhcore/server.py ── Orchestrator.turn
 数字人demo/renko-rebuild/     彩色原画运行时、分层 PNG、动作与能力 JSON、示例音
 数字人3D/v2/export/r102/      最终 r102 GLB（16.4 MB）及旧 r56 眼叠加备份
 数字人管线/                   server.py、dhcore（tts/brain/lipsync/…）、prompts、示例配置
-tools/audio/                   中文/日文文本→口型时间轴估计器
-docs/                          运行实拍、技术报告摘录、AI 使用声明、素材声明
+tools/audio/                   中文/日文文本→口型时间轴估计器（旧路径/兼容）
+docs/                          运行实拍、演示视频、技术报告摘录、AI 使用声明、素材声明
 ```
 
-详细流程、接口和验证记录见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)。两份可直接试听的样本在 `docs/audio/`（中文假名 plain / 日文 plain）。
+详细流程、接口和验证记录见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)。两份可直接试听的样本在 `docs/audio/`（中文假名 plain / 日文 plain）；完整口播演示见 [`docs/video/demo_2d3d.mp4`](docs/video/demo_2d3d.mp4)。
 
 ## ✅ 验证到了什么，没到什么
 
@@ -141,8 +145,10 @@ docs/                          运行实拍、技术报告摘录、AI 使用声�
 | 中文输入实际返回 `irodori-kana / plain`，日文返回 `irodori / plain`；状态 speaking→idle | [`docs/validation/e2e_tts_result.json`](docs/validation/e2e_tts_result.json)，复测脚本 [`tools/qa/e2e_tts.py`](tools/qa/e2e_tts.py) |
 | API 默认值：`default_lang=zh`、`zh_channel=kana`、`plain=true`；J1 健康可用 | `/api/health`，重启服务后确认 |
 | 已有 r102 眼睛对照实验（Blink 中段从 74px→22px 等） | 上方实拍图与 [技术报告](docs/reports/r102_character_report.md) |
+| 12-24 演示重录：中文/日文两轮 → 3D→2D 切换；播放时观测面板显示 `audio-envelope`，口型来自与播出语音同源的 40ms RMS 包络（不再用 text-estimator 驱动） | [`docs/video/demo_2d3d.mp4`](docs/video/demo_2d3d.mp4)（片头后 ~00:06–00:12 3D 中文、~00:15–00:21 2D 日文）；脚本 [`docs/VIDEO_SCRIPT.md`](docs/VIDEO_SCRIPT.md) |
+| r102 闭眼/睁眼静帧与 12-24 重录终片抽帧 | `docs/images/observatory_3d.png`、`observatory_2d.png` |
 
-**边界**：没有重新训练基础大模型；没有接入 ai-vtuber/ccSwitch；没有做语音主客观 MOS 大规模评测；没有声称 3D 的 36 个全身/口型组合全部验过；2D 不是官方 Cubism；网页版不是离线渲染级质感。所有「未到」都在论文/PPT 与 AI 使用声明里如实保留。
+**边界**：没有重新训练基础大模型；没有接入 ai-vtuber/ccSwitch；没有做语音主客观 MOS 大规模评测；没有声称 3D 的 36 个全身/口型组合全部验过；2D 不是官方 Cubism，也没有使用 Zipzi；口型是句级 RMS 包络不是音素级 lip-sync；网页版不是离线渲染级质感。所有「未到」都在论文/PPT 与 AI 使用声明里如实保留。
 
 ## 🤖 AI 使用声明
 
@@ -160,4 +166,4 @@ docs/                          运行实拍、技术报告摘录、AI 使用声�
 
 ---
 
-*秘封俱乐部 · 许榕鑫 · 2026-12-23*
+*秘封俱乐部 · 许榕鑫 · 2026-12-24*

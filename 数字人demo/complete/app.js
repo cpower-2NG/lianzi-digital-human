@@ -36,6 +36,7 @@ const PROVIDER_TTS = {
 const PROVIDER_LIPSYNC = {
   "text-estimator": "文本估算 visemes · 按音频时长缩放",
   "tts-native": "TTS 原生时间轴（真值）",
+  "audio-envelope": "音频包络口型 · 40 ms 帧 · 与播出语音同源",
   heuristic: "启发式 viseme 估算（浏览器）",
 };
 const VIEW_META = {
@@ -238,6 +239,80 @@ function buildRecord(clip) {
   return { duration, mouth: frames };
 }
 
+// ── 音频包络口型（浏览器端）─────────────────────────────────────────────
+// 文本估算的 viseme 只能保证首尾时长对齐；TTS 句子中途的换气/停顿会让
+// “按字均匀铺开”的嘴型与真实语音错位。演示台在服务端音频可解码时，直接
+// 从播出 WAV 的短时能量生成 40 ms 帧：有声音才张嘴、轻响轻张、停顿闭嘴。
+// 只使用 openness（不切展唇/圆唇关键形），避免逐音素切形造成的尖牙和抽搐。
+// 峰值约 0.62、释放 60 ms：响度峰值清楚张嘴，音节之间收小但不完全归零，逗号停顿闭嘴。
+// 不再逐音素切展唇/圆唇；同一条曲线同时喂 3D 的 A 形与 2D 的中性张嘴层。
+// 输出与 PerformanceController 的 {duration, mouth:[{t,open,spread,round}]}
+// 完全同构，因此 2D 与 3D 共用同一条口型时间轴。
+let envelopeAudioContext = null;
+const envelopeRecordCache = new Map();
+
+function envelopeRecordFromBuffer(buffer) {
+  const sr = buffer.sampleRate;
+  const channels = [];
+  const chCount = Math.min(2, buffer.numberOfChannels || 1);
+  for (let c = 0; c < chCount; c += 1) channels.push(buffer.getChannelData(c));
+  const duration = Math.max(420, Math.round(buffer.duration * 1000));
+  const step = 40;
+  const levels = [];
+  for (let t = 0; t <= duration; t += step) {
+    const start = Math.max(0, Math.round((t - 10) * sr / 1000));
+    const end = Math.min(buffer.length, Math.round((t + 30) * sr / 1000));
+    let energy = 0;
+    let count = 0;
+    for (let c = 0; c < channels.length; c += 1) {
+      const data = channels[c];
+      for (let i = start; i < end; i += 1) {
+        const v = data[i];
+        energy += v * v;
+      }
+      count += Math.max(0, end - start);
+    }
+    levels.push(10 * Math.log10(energy / Math.max(1, count) + 1e-12));
+  }
+  const sorted = [...levels].sort((a, b) => a - b);
+  const pick = (q) => sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * q))];
+  const floor = pick(0.1);
+  const peak = pick(0.95);
+  const span = Math.max(8, peak - floor);
+  const gate = floor + span * 0.3;
+  const mouth = [];
+  let open = 0;
+  for (let i = 0; i < levels.length; i += 1) {
+    const t = i * step;
+    const u = clamp((levels[i] - gate) / Math.max(1e-3, peak - gate));
+    const target = Math.pow(u, 1.3) * 0.62;
+    const tau = target > open ? 24 : 60;
+    open += (target - open) * (1 - Math.exp(-step / tau));
+    if (open < 0.004) open = 0;
+    mouth.push({ t, open: +open.toFixed(4), spread: 0, round: 0 });
+  }
+  mouth.push({ t: duration, open: 0, spread: 0, round: 0 });
+  return { duration, mouth };
+}
+
+async function audioEnvelopeRecord(clip) {
+  const url = clip.audio?.url;
+  if (!url) return null;
+  if (envelopeRecordCache.has(url)) return envelopeRecordCache.get(url);
+  const res = await fetch(url, { cache: "force-cache" });
+  if (!res.ok) throw new Error(`audio HTTP ${res.status}`);
+  const bytes = await res.arrayBuffer();
+  if (!envelopeAudioContext) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    envelopeAudioContext = new AC();
+  }
+  const audioBuffer = await envelopeAudioContext.decodeAudioData(bytes);
+  const record = envelopeRecordFromBuffer(audioBuffer);
+  envelopeRecordCache.set(url, record);
+  return record;
+}
+
 function updateObservation(clip) {
   const p = clip.providers || {};
   obsBrain.textContent = PROVIDER_BRAIN[p.brain] || p.brain || "—";
@@ -305,12 +380,11 @@ function speakWithBrowser(clip, record, token) {
   } catch {}
 }
 
-function performClip(clip) {
+async function performClip(clip) {
   stopSpeech();
   const token = ++speechToken;
   state.clip = clip;
   state.fetching = false;
-  updateObservation(clip);
   motion.setEmotion(clip.emotion);
   rig3d?.setEmotion(clip.emotion);
   setEmotionUI(clip.emotion);
@@ -318,8 +392,21 @@ function performClip(clip) {
   showSubtitle(clip.emotion, clip.text);
   motion.setState("idle");
 
-  const record = buildRecord(clip);
   const useServerAudio = state.mode === "server" && clip.audio && clip.audio.url;
+  let record = buildRecord(clip);
+  if (useServerAudio) {
+    try {
+      const envelopeRecord = await audioEnvelopeRecord(clip);
+      if (envelopeRecord) {
+        record = envelopeRecord;
+        clip.providers = { ...clip.providers, lipsync: "audio-envelope" };
+      }
+    } catch (err) {
+      console.warn("音频包络口型不可用，退回文本估算", err);
+    }
+    if (token !== speechToken) return;
+  }
+  updateObservation(clip);
   if (useServerAudio) {
     state.audioPlaying = true;
     state.speaking = true;
@@ -404,7 +491,7 @@ async function sendText(raw) {
       if (!clip.ok) throw new Error(clip.error || "turn_failed");
       removeTyping();
       const channelTag = clip.lang === "zh" && clip.tts_channel ? ` · 声道:${clip.tts_channel}` : "";
-      const meta = `${clip.providers.brain} · ${clip.providers.tts}${channelTag} · ${clip.providers.lipsync} · ${clip.cached ? "缓存命中" : (clip.timing?.total_ms ?? 0) + "ms"}`;
+      const meta = `${clip.providers.brain} · ${clip.providers.tts}${channelTag} · ${clip.cached ? "缓存命中" : (clip.timing?.total_ms ?? 0) + "ms"}`;
       addMessage("assistant", clip.text, { emotion: clip.emotion, meta });
       performClip(clip);
     } else {

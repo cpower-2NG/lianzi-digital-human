@@ -15,7 +15,7 @@ Orchestrator.turn()
       │     ├─ ja：irodori = Irodori v5 + J1 日语声线（plain）
       │     ├─ zh：irodori-kana = zh2kana → J1 日语声线（plain）
       │     └─ aivis → gsv → edge → silent 依次回落
-      ├─ lipsync：文本估计口型时值 → 按音频时长缩放 → visemes[]
+      ├─ lipsync：文本估计口型时值 → 按音频时长缩放 → visemes[]（旧估计量，保留字段）
       └─ PerformanceClip：
             ok, lang, reply, emotion,
             tts_channel, tts_style,
@@ -23,7 +23,9 @@ Orchestrator.turn()
             audio {url,name,format}, visemes[], timing…
       │
       ▼
-app.js 播放音频、按时间游标驱动口型；
+app.js 播放音频；默认先解码 clip.audio.url 的 WAV
+      → 40 ms RMS 包络 → 3D/2D 共用 mouthOpen（providers.lipsync 标为 audio-envelope）
+      无音频/解码失败时回退 visemes[] 的文本估计
 emotion + 姿态 → three-rig.js（r102）或 live2d-rig.js（22 层彩色原画）
 ```
 
@@ -33,6 +35,7 @@ emotion + 姿态 → three-rig.js（r102）或 live2d-rig.js（22 层彩色原�
 2. **中文不是普通话音色**。中文先用 `pypinyin` 转成片假名近似音（`zh2kana.py`），再以 J1 日语声线合成；`edge` 的普通话作为手动或回落选项。这是产品取舍，也是局限，应如实标示。
 3. **表演数据统一**。3D 与 2D 共享 emotion 语义和页面表演控制，但各自用不同的形变/动作实现；它们不是同一套骨骼，也不宣称像素级一致。
 4. **默认无网络依赖**。不配置 LLM 时 `RuleBrain` 离线返回角色台词；TTS 若 J1 不可用会沿链回落。`silent` 模式只展示字幕，适合无 GPU、无外网的演示。
+5. **口型不由文本猜，跟播出音频走**。12-24 演示暴露旧 `text-estimator` 只保总长、句中对不齐，嘴会抽。最终 `app.js` 解码实际 WAV 算 40 ms RMS 包络，只驱动开合；它不替代 `visemes[]` 的兼容字段，也不声称做了音素级对齐。
 
 ## 2. HTTP 接口（`数字人管线/server.py`）
 
@@ -66,7 +69,7 @@ emotion + 姿态 → three-rig.js（r102）或 live2d-rig.js（22 层彩色原�
 }
 ```
 
-（`viseme_count` 是验证脚本对 `visemes[]` 的计数，不是原始响应中的冗余字段。）
+（`viseme_count` 是验证脚本对 `visemes[]` 的计数，不是原始响应中的冗余字段。上例是 HTTP 原始响应：服务端仍返回 `text-estimator` 的旧字段；浏览器 `performClip()` 在成功解出 WAV 包络后把前端 `clip.providers.lipsync` 改为 `audio-envelope`，聊天元信息和观测面板随之更新。）
 
 ## 3. 3D 角色：从 r101 到 r102
 
@@ -79,7 +82,7 @@ emotion + 姿态 → three-rig.js（r102）或 live2d-rig.js（22 层彩色原�
 
 ## 4. Live2D 式彩色原画（自研运行时）
 
-- **不是官方 Cubism**：没有 `.moc3`、模型 JSON 也不是 Cubism 授权格式。项目用 `colored-renderer.js` + 动作/物理模块在 Canvas 上自行组合 PNG。
+- **不是官方 Cubism，也未接入 Zipzi**：没有 `.moc3`、模型 JSON 也不是 Cubism 授权格式。Zipzi 只是在 12-15 路线调研里被列为候选，未形成运行依赖或产物。项目用 `colored-renderer.js` + 动作/物理模块在 Canvas 上自行组合 PNG：这是程序化图层形变、动作插值与弹簧物理，**不是端到端神经网络生成**；图像拆层环节才使用 See-Through 模型，之后由作者筛选补画。
 - **图层**：`art/colored-renko/layers/` 22 张，`manifest.json` 内的绘制顺序为 `00-legwear → 01-back_hair → 02/03-handwear-l/r → 04-neck → 05-bottomwear → 06-topwear → 07-face → 08-nose → 09-mouth_open → 10-mouth → 11-headwear → 12/13-eyebrow-r/l → 14/15-eyewhite-r/l → 16-eyelash-l → 17/18-irides-r/l → 19-eyelash-r → 20-front_hair → 21-hat`；另 `hat-under.png` 作帽底。共 23 张运行用 PNG。
 - **运动**：`character/colored-motions.json` 给头部、眼睛、眉毛、嘴、发摆等动作轨道；`renko-motion.js` 用 PCHIP（C1）进行关键形插值；`secondary-physics.js` 是弹簧-阻尼二级摆；`controller.js` 负责动作层混合。早期说明里的 160 ms 交叉淡入、约 ±12°/±14° 限位等是设计/实验结果，最终请以当前 JSON 与 `character/colored-capabilities.json` 为准。
 - **口型与眼**：嘴部 `mouth-open-spread / round` 等关键形；眼白/眼睑近似形变是视觉近似，不是 3D 遮挡。头向过大或极端表情不在保真承诺内。
@@ -91,9 +94,10 @@ emotion + 姿态 → three-rig.js（r102）或 live2d-rig.js（22 层彩色原�
   - 中文「月亮为什么总跟着我们走？」→ `tts_channel=kana`, `tts_style=plain`, `provider=irodori-kana`, 44 visemes, cache hit；
   - 日文「月の裏側は、いつも地球に背を向けているんだって。」→ `j1` channel / `irodori` provider / `plain`, 30 visemes；
   - 带 `emotion=happy` 的日文探针「今日はありがとう。」→ emotion 变 happy，但 `tts_style` 仍 `plain`，21 visemes。
-- **口型估计**：`tools/audio/lipsync_ja.py`、`lipsync_zh.py` 是文本启发式（按假名/元音或中文拼音、句读调度，再按实际 WAV 时长整体缩放），标签 `text-estimator`。不声称是强制对齐或神经网络 lip-sync。
+- **口型最终驱动（12-24）**：`app.js` 的 `audioEnvelopeRecord()` 取 `clip.audio.url`，用 `AudioContext.decodeAudioData` 得到 PCM，按 40 ms 帧（窗口 `[t−10 ms, t+30 ms]`）求 RMS 并转 dB；以 10/95 分位作底噪与峰值（span 至少 8 dB），门限 `floor+0.30·span` 之上归一为 `u`；目标开合 `0.62·u^1.3`，起音 24 ms、收音 60 ms；低于阈值归零。输出的帧 `spread=0, round=0`，只驱动张嘴：3D 的 `mouthOpen`→A 形态键，2D 的开放层（`openMix=clamp(open×1.5)`）。不改 TTS 音频与文本；可视化标签改 `audio-envelope`。这是与语音同步的句级包络，不是音素级 lip-sync。短演示用两句固定台词重录；未做全语料统计评价。
+- **旧口型估计（兼容/回落）**：`tools/audio/lipsync_ja.py`、`lipsync_zh.py` 是文本启发式（按假名/元音或中文拼音、句读调度，再按实际 WAV 时长整体缩放），标签 `text-estimator`。不声称是强制对齐或神经网络 lip-sync；12-24 后不再作为有音频时的最终口型驱动。
 - **缓存**：`out/` 下由音色、声道、emotion、文本等生成的音频与 JSON；重复同句会命中缓存，所以二次延时毫秒级。缓存与生成 WAV 不入仓库，仅保留两份试听样本 `docs/audio/`。
-- **已实测的端到端 UI**：1440×1120 的 3D 页与 2D 页截图在 `docs/images/observatory_3d.png` / `observatory_2d.png`；较窄 976×761 的中文说话、日文说话的截图也在 `docs/images/`。页面从真实 HTTP 服务加载，无前端 mock。
+- **已实测的端到端 UI**：1440×1120 的 3D 页与 2D 页截图（12-24 重录更新）在 `docs/images/observatory_3d.png` / `observatory_2d.png`；完整 24.94 秒演示 `docs/video/demo_2d3d.mp4`，脚本见交付根 `04_演示视频脚本.md`。页面从真实 HTTP 服务加载，无前端 mock。旧 976×761 的截图保留为过程记录。
 - **未验证**：没有统计 MOS、没有听感盲测、没有跨机器延迟基准；J1 模型/权重不随仓库提供，无法仅靠克隆仓库复现特征合成。TTS 链中 Aivis/GSV 是已知外部兼容接口的回落设计，未作为最终结论的实测主路径。
 
 ## 6. 文件与环境
@@ -106,6 +110,6 @@ emotion + 姿态 → three-rig.js（r102）或 live2d-rig.js（22 层彩色原�
 
 ## 7. 复盘：从旧版情绪语音到三轨工程
 
-早期路线尝试「六情绪协议 + Irodori v5 表演标签/旁注/时长缩放」，验证发现这些条件标签不总按预期改变听感，因此最后没有把条件化情绪语音当作已交付效果，而是收回成 **plain 固定 + 情绪仅外观**。更早的 3D 迭代（r84–r101）留下了大量渲染研究与问题记录；公开仓库精选 r102 与最终 Web。研究记录中的旧称、候选渲染器或已经废弃的参数（如情绪 tag 控制、旧眼叠加）不应当作最终宣称——这条原则同样适用于论文、PPT 与仓库文案。
+早期路线尝试「六情绪协议 + Irodori v5 表演标签/旁注/时长缩放」，验证发现这些条件标签不总按预期改变听感，因此最后没有把条件化情绪语音当作已交付效果，而是收回成 **plain 固定 + 情绪仅外观**。后续条件化 SFT / Duration Predictor 的小规模试点在数据质量、规模和稳定性上还不够好（合成回训有自生成伪影、小数据训练 DP 会漂移），所以本轮不放进实时默认链；这不等同于说这些路线不能用，等标注质量与规模足够后可再评估。更早的 3D 迭代（r84–r101）留下了大量渲染研究与问题记录；公开仓库精选 r102 与最终 Web。研究记录中的旧称、候选渲染器或已经废弃的参数（如情绪 tag 控制、旧眼叠加）不应当作最终宣称——这条原则同样适用于论文、PPT 与仓库文案。
 
 对应的 AI 使用说明见 [`docs/AI_USAGE.md`](AI_USAGE.md)；素材与许可说明见 [`docs/THIRD_PARTY.md`](THIRD_PARTY.md)。
