@@ -9,7 +9,7 @@
       │
       ▼
 Orchestrator.turn()
-      ├─ Brain：RuleBrain（默认，离线）/ 可选 OpenAI-compatible LLMBrain
+Brain：OpenAI-compatible LLMBrain（12-24 已接 DeepSeek Flash 并实测；不配置/失败时回落离线 RuleBrain）
       │     └→ reply 文本 + emotion 标签
       ├─ TTS 编排：按配置链选可用 provider
       │     ├─ ja：irodori = Irodori v5 + J1 日语声线（plain）
@@ -34,7 +34,7 @@ emotion + 姿态 → three-rig.js（r102）或 live2d-rig.js（22 层彩色原�
 1. **声音与情绪解耦**。`tts.plain = true` 是当前默认；所有 provider 的合成调用采用 `emotion=neutral`。emotion 仍进入 `PerformanceClip`，但只驱动眼睛、表情、头部动作、2D 动作轨，不变更声音的韵律/标签/时长。这使「同一句话由谁念、是什么风格」可预测，也不用假装做了未验证的情绪 TTS 客观评测。
 2. **中文不是普通话音色**。中文先用 `pypinyin` 转成片假名近似音（`zh2kana.py`），再以 J1 日语声线合成；`edge` 的普通话作为手动或回落选项。这是产品取舍，也是局限，应如实标示。
 3. **表演数据统一**。3D 与 2D 共享 emotion 语义和页面表演控制，但各自用不同的形变/动作实现；它们不是同一套骨骼，也不宣称像素级一致。
-4. **默认无网络依赖**。不配置 LLM 时 `RuleBrain` 离线返回角色台词；TTS 若 J1 不可用会沿链回落。`silent` 模式只展示字幕，适合无 GPU、无外网的演示。
+4. **无 Key 仍可离线运行**。不配置 LLM 或调用失败时 `RuleBrain` 离线返回角色台词；TTS 若 J1 不可用会沿链回落。`silent` 模式只展示字幕，适合无 GPU、无外网的演示。本轮本地实测启用了云端大脑；仓库不携带 Key，`config.json` 被 gitignore。
 5. **口型不由文本猜，跟播出音频走**。12-24 演示暴露旧 `text-estimator` 只保总长、句中对不齐，嘴会抽。最终 `app.js` 解码实际 WAV 算 40 ms RMS 包络，只驱动开合；它不替代 `visemes[]` 的兼容字段，也不声称做了音素级对齐。
 
 ## 2. HTTP 接口（`数字人管线/server.py`）
@@ -105,7 +105,7 @@ emotion + 姿态 → three-rig.js（r102）或 live2d-rig.js（22 层彩色原�
 - Python 3.12 实测；`requirements.txt` 为回落链及中文转写所需：`edge-tts==7.3.1`、`mutagen==1.48.1`、`pypinyin==0.55.0`。`dhcore` 其他部分只用标准库（`urllib` 等）；不需要 Node.js 构建。
 - 前端是原生 ES Modules，Three.js r187 已放在 `数字人demo/complete/vendor/three/`，无需 npm install；Three.js MIT 许可保留在 `vendor/three/LICENSE`。
 - 启动：从仓库根 `python 数字人管线/server.py --port 8791 --open`；或者在没有 API 服务时在仓库根 `python -m http.server 8000` 后访问 `/数字人demo/complete/`（前端 `offline=1` 或自动探活失败切离线）。
-- 配置：`数字人管线/config.json` 会被 gitignore；不要把 `DH_LLM_KEY` 或 J1 token 写进仓库。`config.example.json` 中的示例 LLM 端点/模型只是可选项，本次提交未配置、未调用。
+- 配置：`数字人管线/config.json` 会被 gitignore；本轮实测在其中配置了 `llm.base_url=https://api.deepseek.com`、`model=deepseek-flash`、`reasoning_effort=none` 与本地已有 Key，仅用于本机 12-24 一轮 `/api/turn` 实测；仓库不携带 Key 与 `config.json`。不要把 `DH_LLM_KEY` 或 J1 token 写进仓库。
 - 已验证小细节：Windows/PowerShell 写 JSON 要 UTF-8 无 BOM，否则 `json.loads` 会报 `empty_text`；回归脚本用 Python `json.dumps(...).encode("utf-8")` 可避免。
 
 ## 7. 复盘：从旧版情绪语音到三轨工程

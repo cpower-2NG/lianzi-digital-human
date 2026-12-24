@@ -5,10 +5,11 @@
     "out_dir": "out"
   },
   "llm": {
-    "_说明": "三项全填即启用云端；留空则用规则表大脑。示例为阿里百炼 OpenAI 兼容端点",
-    "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+    "_说明": "三项全填即启用云端；留空则用规则表大脑。示例为 DeepSeek OpenAI 兼容端点；reasoning_effort=none 关闭思考；也可替换为任意 OpenAI 兼容服务",
+    "base_url": "https://api.deepseek.com",
     "api_key": "",
-    "model": "qwen-plus",
+    "model": "deepseek-flash",
+    "reasoning_effort": "none",
     "temperature": 0.8,
     "max_tokens": 256,
     "history_limit": 12
@@ -40,7 +41,7 @@
     "zh_channel": "kana"
   },
   "art": {
-    "_说明": "立绘批量：本机 ComfyUI 默认 127.0.0.1:8188，也可经 SSH 隧道访问远端服务（注意无鉴权风险）",
+    "_说明": "立绘批量：5090 机经 SSH 隧道填 127.0.0.1:8188，局域网直连填 http://127.0.0.1:8188（注意无鉴权风险）",
     "comfyui_url": "http://127.0.0.1:8188",
     "workflow_api": null,
     "out_dir": "out/art"

@@ -14,8 +14,8 @@
 | 2D 彩色原画、3D 彩绘/表情参考候选 | GPT 生图；Nano Banana 3（Gemini 网页版）仅评估候选 | 图像生成模型 / 平台 | 作者提供设定与提示、筛选候选、删改补画、确定最终分层。最终 22 层母稿来自 GPT 1280×1280 图经 See-through 拆层的 V4；Nano Banana C 版未进入最终母稿；AI 不是无限量直接产出最终资产 |
 | 2D 运行时程序动画、3D 拟 2D 眼睑结构拆解 | 智谱 GLM（bigmodel 平台） | ZCode 编程 Agent | **作者主导图形化结构拆解**并指导 AI 学成熟模型的 3D 拟 2D 技法，再转成脚本/Canvas2D 形变、PCHIP 插值、弹簧与遮挡顺序；**未接入 Zipzi**，最终运行时不是神经网络，也不是官方 Cubism；作者逐项验收 |
 | TTS 声线适配器 J1 | Irodori v5 为开源底座；**J1 由作者完全本人训练**，是说话人嵌入/适配器 | 作者自写训练流程 | 训练本身很快，但“练了一批又测了一批”：作者准备数据、多轮试训/盲听/筛选，J1 是最终选定的声线；不是把现成商业音色当作原创，也不是从零预训练 TTS |
-| 12-24 口型修复、演示录制与交付更新 | DeepSeek Flash（deepseek-flash） | DeepSeek Harness | AI 诊断文本 viseme 漂移并实现 40 ms RMS 包络；作者要求先解决嘴型抽动再交视频；AI 重录、剪片、更新 PPT/论文/仓库并自检 |
-| 对话规则/可选 LLM 接口 | 无 LLM 时 RuleBrain（手写字符规则）；可选任何 OpenAI 兼容聊天端点 | — | **当前默认不调用云端大模型**；ai-vtuber / ccSwitch / DeepSeek Flash 作为对话大脑只是后续计划，未接入 |
+| 12-24 口型修复、演示录制、作者自测对照回放、云端大脑接入与交付更新 | DeepSeek Flash（deepseek-flash） | DeepSeek Harness | AI 诊断文本 viseme 漂移并实现 40 ms RMS 包络；作者要求先解决嘴型抽动再交视频；AI 重录、剪片、更新 PPT/论文/仓库并自检 |
+| 对话大脑（12-24 接入实测） | DeepSeek Flash（deepseek-flash，非思考模式 reasoning_effort=none，OpenAI 兼容 /chat/completions） | 直接 HTTP 调用（未经过 ai-vtuber/ccSwitch） | 作者在本地已有凭据；AI 修改 brain.py/config 示例并实测一轮；无 LLM 或调用失败回落本地 RuleBrain；API Key 仅本地 config.json，不入库、不出现在浏览器 |
 
 「全 AI 开发」的准确含义：**大量代码、候选美术、文档初稿与验证由 AI Agent 产出，人负责选题、约束、筛选、试听/视检和最终验收。** 这不是「无人参与」或「一键生成整个项目」，也不表示大模型独立提出并完成了研究问题。
 
@@ -35,7 +35,7 @@
 ## 4. 诚信边界（写论文时应保留）
 
 - 不把「作者自训的 J1 speaker embedding」写成「从零训练大模型」；J1 是 Irodori v5 的说话人适配器，base 模型为既有开源工作。
-- 不把未接入的 ai-vtuber / ccSwitch / DeepSeek Flash 对话大脑写成已完成；不把可选 OpenAI 兼容接口写成已联网测试。
+- 已于 12-24 直接接入 DeepSeek Flash（OpenAI 兼容 /chat/completions，reasoning_effort=none）并实测一轮；未经过 ai-vtuber/ccSwitch；Key 不入库、浏览器不可见，失败自动回落 RuleBrain。只证明链路与延迟，不评模型能力上限；不把未接入的 ai-vtuber / ccSwitch 写成已完成。
 - 不宣称做了大样本主观听感、MOS、自然度盲评；事实是做了本地 API 与界面实测：中文 `irodori-kana` plain、日文 `irodori` plain、情绪仍不改 TTS 风格。
 - 不把「Live2D 式」改写成「Cubism/Live2D 官方模型」；不把近似分层伪 3D 当作 3D 光照/物理。
 - 不把「2D 运行时」写成神经网络或 Zipzi 已接入：Zipzi 只在选型笔记里；实际是自研 Canvas2D 程序形变，拆层才用了 See-Through。也不把条件化 SFT / DP 小数据试点写成“路线不能用”，结论只是这轮数据质量与规模不足、暂不进实时默认链。

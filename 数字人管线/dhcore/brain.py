@@ -252,13 +252,15 @@ class OpenAICompatLLM:
 
     def __init__(self, base_url: str, api_key: str, model: str,
                  temperature: float = 0.8, max_tokens: int = 256,
-                 history_limit: int = 12):
+                 history_limit: int = 12, reasoning_effort: str | None = None):
         self.base_url = base_url.rstrip("/")
         self.api_key = api_key
         self.model = model
         self.temperature = temperature
         self.max_tokens = max_tokens
         self.history_limit = history_limit
+        # DeepSeek Flash 等可显式传 "none" 关闭思考，降低首字延迟、避免正文为空。
+        self.reasoning_effort = reasoning_effort or None
         self.history = []          # [(role, content)]
         self._fallback = RuleBrain()
 
@@ -279,13 +281,16 @@ class OpenAICompatLLM:
 
     def reply(self, text: str, lang: str) -> dict:
         msgs = self.build_messages(text, lang)
-        body = json.dumps({
+        payload = {
             "model": self.model,
             "messages": msgs,
             "temperature": self.temperature,
             "max_tokens": self.max_tokens,
             "stop": ["\nUser:", "\nユーザー:", "\n玩家:"],
-        }).encode("utf-8")
+        }
+        if self.reasoning_effort:
+            payload["reasoning_effort"] = self.reasoning_effort
+        body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
         req = urllib.request.Request(
             f"{self.base_url}/chat/completions", data=body,
             headers={"Content-Type": "application/json",
@@ -314,5 +319,6 @@ def make_brain(cfg: dict):
         return OpenAICompatLLM(llm["base_url"], key, llm["model"],
                                temperature=llm.get("temperature", 0.8),
                                max_tokens=llm.get("max_tokens", 256),
-                               history_limit=llm.get("history_limit", 12))
+                               history_limit=llm.get("history_limit", 12),
+                               reasoning_effort=llm.get("reasoning_effort"))
     return RuleBrain()

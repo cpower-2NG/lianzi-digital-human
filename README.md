@@ -1,5 +1,7 @@
 # 莲子数字人 · 多模态数字人工程实践
 
+> **2026-12-24 13:40 更新**：本版新增 PPT 共 22 页：2D 原画→22+1 层拆分、4 枢轴/运动机制，J1 vs edge 四样本，以及从作者 12-14 匿名自测原档（30句×7模型）摘出的“神句/翻车句”原声对照（`docs/video/tts_selftest.mp4`、`docs/images/tts_selftest_board.png`）。对话层已直接接入 DeepSeek Flash（见下），评测原话、F0 与音频摘要见 `docs/validation/tts_author_selftest_2026-12-14.json`。
+
 **课程**：人工智能导论（2026—2027 学年第一学期）期末大作业  
 **团队**：秘封俱乐部（单人组）　**组长 / 成员**：许榕鑫（202400203132）　**分工**：许榕鑫 100%  
 **提交包**：PDF 论文 + 汇报 PPT + 本公开代码仓库  
@@ -72,9 +74,9 @@ python 数字人管线/server.py --port 8791
 
 ### 对话大脑在哪里
 
-**当前提交默认不联网、不调用大模型**：`RuleBrain` 根据关键词、情绪与历史返回角色化台词——这是为了在没有 API Key 的答辩现场也能稳定复现。`dhcore/brain.py` 也保留了可选的 **OpenAI 兼容 Chat Completions** 端点（在 `config.json` 的 `llm` 段填 `base_url` / `api_key` / `model` 即启用）。
+**当前交付实测配置已接入大模型**：本机上由不入库的 `config.json` 启用 OpenAI 兼容 Chat Completions（DeepSeek Flash，`reasoning_effort=none`）；仓库本身不携带 Key，新环境未配置 `llm` 时 `RuleBrain` 仍按关键词、情绪与历史返回角色化台词，便于离线复现。
 
-「借用 ai-vtuber 等开源架构作为对话基建、API 用 ccSwitch 的 DeepSeek Flash 不思考模式」是后续工程化方向，**不是已宣称完成的结果**；本仓库也不声称已接入 ai-vtuber。你看到的默认路线是「规则表大脑 / 可选 LLM 接口 → 统一 TTS 编排」。
+对话层现状：已在本机直接通过 OpenAI 兼容 `/chat/completions` 接入 **DeepSeek Flash**（`reasoning_effort=none`，12-24 实测一轮，`brain 642 ms + TTS 1207 ms = 1851 ms`）；未经过 ai-vtuber 或 ccSwitch。没有配置 `llm` 或调用失败时自动回落本地 RuleBrain；API Key 只放在被 gitignore 的本地 `config.json`（模板见 `config.example.json`），不入库、不出现在浏览器。此处只证明链路和延迟，不评价模型能力上限。
 
 ## 🧩 三条轨道，具体做了什么
 
@@ -112,7 +114,7 @@ python 数字人管线/server.py --port 8791
     │ POST /api/turn  ────────────────┐
     ▼                                 ▼
 dhcore/server.py ── Orchestrator.turn
-                         ├─ RuleBrain（默认）或可选的 OpenAI 兼容 LLMBrain
+├─ OpenAI 兼容 LLMBrain（DeepSeek Flash；不配置/失败时回落 RuleBrain）
                          ├─ TTS 编排：J1/Irodori (plain) → 回落 → edge → silent
                          ├─ zh2kana（仅中文 kana 声道）
                          ├─ lipsync … → visemes[]（旧估计量，保留为兼容/回落）
@@ -148,7 +150,7 @@ docs/                          运行实拍、演示视频、技术报告摘录�
 | 12-24 演示重录：中文/日文两轮 → 3D→2D 切换；播放时观测面板显示 `audio-envelope`，口型来自与播出语音同源的 40ms RMS 包络（不再用 text-estimator 驱动） | [`docs/video/demo_2d3d.mp4`](docs/video/demo_2d3d.mp4)（片头后 ~00:06–00:12 3D 中文、~00:15–00:21 2D 日文）；脚本 [`docs/VIDEO_SCRIPT.md`](docs/VIDEO_SCRIPT.md) |
 | r102 闭眼/睁眼静帧与 12-24 重录终片抽帧 | `docs/images/observatory_3d.png`、`observatory_2d.png` |
 
-**边界**：没有重新训练基础大模型；没有接入 ai-vtuber/ccSwitch；没有做语音主客观 MOS 大规模评测；没有声称 3D 的 36 个全身/口型组合全部验过；2D 不是官方 Cubism，也没有使用 Zipzi；口型是句级 RMS 包络不是音素级 lip-sync；网页版不是离线渲染级质感。所有「未到」都在论文/PPT 与 AI 使用声明里如实保留。
+**边界**：没有重新训练基础大模型；未经过 ai-vtuber/ccSwitch（已直接调用 OpenAI 兼容接口接入 DeepSeek Flash 并实测）；没有做语音主客观 MOS 大规模评测；没有声称 3D 的 36 个全身/口型组合全部验过；2D 不是官方 Cubism，也没有使用 Zipzi；口型是句级 RMS 包络不是音素级 lip-sync；网页版不是离线渲染级质感。所有「未到」都在论文/PPT 与 AI 使用声明里如实保留。
 
 ## 🤖 AI 使用声明
 
